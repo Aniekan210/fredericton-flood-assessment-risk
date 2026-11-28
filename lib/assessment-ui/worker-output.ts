@@ -4,9 +4,17 @@ function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function isPlan(value: unknown): value is ResponsePlan {
-  return record(value) && ['evacuation', 'rescue', 'medical', 'supplies'].every(key => Array.isArray(value[key]))
-    && record(value.resourceUtilization) && record(value.unmetNeeds);
+function isPlan(
+  value: unknown,
+): value is ResponsePlan & Record<string, unknown> {
+  return (
+    record(value) &&
+    ["evacuation", "rescue", "medical", "supplies"].every((key) =>
+      Array.isArray(value[key]),
+    ) &&
+    record(value.resourceUtilization) &&
+    record(value.unmetNeeds)
+  );
 }
 
 /** Validate the envelope before rendering. Do not convert worker failures into successful results. */

@@ -31,9 +31,14 @@ function DrawTool({ drawing, onDraw, onStop }: {
   const map = useMap();
   useEffect(() => {
     if (!drawing) return;
-    const tool = new L.Draw.Rectangle(map, {
-      shapeOptions: { color: '#2563eb', fillOpacity: 0, dashArray: '5 5', weight: 2 },
-    });
+const tool = new L.Draw.Rectangle(map as L.DrawMap, {
+  shapeOptions: {
+    color: "#2563eb",
+    fillOpacity: 0,
+    dashArray: "5 5",
+    weight: 2,
+  },
+});
     const created = (event: L.LeafletEvent) => {
       const layer = (event as L.DrawEvents.Created).layer;
       if (layer instanceof L.Rectangle) onDraw(extractBounds(layer.getBounds()));
