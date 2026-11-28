@@ -5,9 +5,10 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet-draw';
 import 'leaflet-draw/dist/leaflet.draw.css';
-import { MapContainer, TileLayer, GeoJSON, Marker, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, GeoJSON, Marker, Rectangle, useMap } from 'react-leaflet';
 import type { BoundingBox, RegionGeometry, RegionSelection } from '../../types/geography';
 import AssessmentSetup from './AssessmentSetup';
+import type { AssessmentSession } from '../../lib/assessment-ui/session';
 import { geography } from '../../config/geography';
 import { citySelection, clipSelection, mergeBoundary, selectionAreaKm2 } from '../../lib/geodata/selection';
 
@@ -58,18 +59,22 @@ const moveIcon = L.divIcon({
   html: '<div style="width:30px;height:30px;background:#2563eb;color:white;border:2px solid white;border-radius:50%;display:grid;place-items:center;font-size:20px;box-shadow:0 1px 4px #0005;cursor:move">✥</div>',
 });
 
-function EditHandles({ bounds, onChange }: { bounds: BoundingBox; onChange: (bounds: BoundingBox) => void }) {
-  const centre: L.LatLngTuple = [(bounds.north + bounds.south) / 2, (bounds.east + bounds.west) / 2];
-  const corners = [
+function EditHandles({ bounds, onChange, onPreview }: { bounds: BoundingBox; onChange: (bounds: BoundingBox) => void; onPreview: (bounds: BoundingBox | null) => void }) {
+  const centre = useMemo<L.LatLngTuple>(() => [(bounds.north + bounds.south) / 2, (bounds.east + bounds.west) / 2], [bounds]);
+  const corners = useMemo(() => [
     { id: 'nw', title: 'Resize north-west corner', point: [bounds.north, bounds.west], opposite: [bounds.south, bounds.east] },
     { id: 'ne', title: 'Resize north-east corner', point: [bounds.north, bounds.east], opposite: [bounds.south, bounds.west] },
     { id: 'sw', title: 'Resize south-west corner', point: [bounds.south, bounds.west], opposite: [bounds.north, bounds.east] },
     { id: 'se', title: 'Resize south-east corner', point: [bounds.south, bounds.east], opposite: [bounds.north, bounds.west] },
-  ];
+  ], [bounds]);
   return <>
     {corners.map(corner => (
       <Marker key={corner.id} position={corner.point as L.LatLngTuple} icon={cornerIcon} title={corner.title} draggable
-        eventHandlers={{ dragend: (event) => {
+        eventHandlers={{ drag: (event) => {
+          const p = (event.target as L.Marker).getLatLng();
+          onPreview(extractBounds(L.latLngBounds(corner.opposite as L.LatLngTuple, p)));
+        }, dragend: (event) => {
+          onPreview(null);
           const p = (event.target as L.Marker).getLatLng();
           const [lat, lng] = corner.opposite;
           const next = extractBounds(L.latLngBounds([lat, lng], p));
@@ -82,7 +87,12 @@ function EditHandles({ bounds, onChange }: { bounds: BoundingBox; onChange: (bou
         } }} />
     ))}
     <Marker position={centre} icon={moveIcon} title="Move selection" draggable
-      eventHandlers={{ dragend: (event) => {
+      eventHandlers={{ drag: (event) => {
+        const p = (event.target as L.Marker).getLatLng();
+        const dy = p.lat - centre[0], dx = p.lng - centre[1];
+        onPreview({ north: bounds.north + dy, south: bounds.south + dy, east: bounds.east + dx, west: bounds.west + dx });
+      }, dragend: (event) => {
+        onPreview(null);
         const p = (event.target as L.Marker).getLatLng();
         const dy = p.lat - centre[0], dx = p.lng - centre[1];
         onChange({ north: bounds.north + dy, south: bounds.south + dy, east: bounds.east + dx, west: bounds.west + dx });
@@ -98,17 +108,28 @@ function FitCity({ boundary, request }: { boundary: RegionGeometry | null; reque
   return null;
 }
 
-export default function RegionSelector() {
+function RefreshMap({ active }: { active: boolean }) {
+  const map = useMap();
+  useEffect(() => {
+    if (active) {
+      const frame = requestAnimationFrame(() => map.invalidateSize());
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [active, map]);
+  return null;
+}
+
+export default function RegionSelector({ active, onComplete }: { active: boolean; onComplete: (session: AssessmentSession) => void }) {
   const [boundary, setBoundary] = useState<RegionGeometry | null>(null);
   const [boundaryError, setBoundaryError] = useState('');
   const [loading, setLoading] = useState(true);
   const [retry, setRetry] = useState(0);
-  const [mode, setMode] = useState<'city' | 'custom' | null>(null);
+  const [mode, setMode] = useState<'city' | 'custom'>('custom');
   const [rectangle, setRectangle] = useState<BoundingBox | null>(null);
-  const [editing, setEditing] = useState(false);
+  const [preview, setPreview] = useState<BoundingBox | null>(null);
   const [drawing, setDrawing] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [fitRequest, setFitRequest] = useState(0);
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -118,11 +139,17 @@ export default function RegionSelector() {
       try {
         const res = await fetch('/api/boundary', { signal: controller.signal });
         if (!res.ok) throw new Error('Could not load the municipal boundary.');
-        const data: RegionGeometry = await res.json();
-        const merged = mergeBoundary(data);
-        if (!controller.signal.aborted) setBoundary(merged);
+        const merged = mergeBoundary(await res.json());
+        if (controller.signal.aborted) return;
+        setBoundary(merged);
+        // Begin with a small editable area around the configured centre.
+        const [lat, lon] = geography.centre;
+        const halfLat = 0.009, halfLon = halfLat / Math.cos(lat * Math.PI / 180);
+        const initial = { north: lat + halfLat, south: lat - halfLat, east: lon + halfLon, west: lon - halfLon };
+        if (clipSelection(merged, initial)) setRectangle(initial);
+        else setMode('city');
       } catch (error) {
-        if (!controller.signal.aborted) setBoundaryError(error instanceof Error ? error.message : 'Boundary unavailable');
+        if (!controller.signal.aborted) setBoundaryError(error instanceof Error ? error.message : 'Boundary unavailable.');
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -131,95 +158,49 @@ export default function RegionSelector() {
     return () => controller.abort();
   }, [retry]);
 
-  // A rectangle is an editing tool, not the actual geographical selection.
-  // All data queries and masks later use this clipped region instead.
-  const { selection, clipError } = useMemo((): { selection: RegionSelection | null; clipError: string } => {
-    if (!boundary || !mode) return { selection: null, clipError: '' };
+  const shownRectangle = preview ?? rectangle;
+  const selection = useMemo(() => {
+    if (!boundary) return null;
     try {
-      return { selection: mode === 'city' ? citySelection(boundary) : rectangle ? clipSelection(boundary, rectangle) : null, clipError: '' };
-    } catch {
-      return { selection: null, clipError: 'Could not intersect this region with the municipal boundary. Try a different area.' };
-    }
-  }, [boundary, mode, rectangle]);
-
+      return mode === 'city' ? citySelection(boundary) : shownRectangle ? clipSelection(boundary, shownRectangle) : null;
+    } catch { return null; }
+  }, [boundary, mode, shownRectangle]);
   const onDraw = useCallback((bounds: BoundingBox) => {
-    setRectangle(bounds); setMode('custom'); setEditing(true); setDrawing(false); setSubmitted(false);
+    setRectangle(bounds); setMode('custom'); setPreview(null); setDrawing(false);
   }, []);
   const onStop = useCallback(() => setDrawing(false), []);
-  const updateRectangle = useCallback((bounds: BoundingBox) => {
-    setRectangle(bounds); setSubmitted(false);
-  }, []);
-  function selectCity() {
-    setMode('city'); setRectangle(null); setDrawing(false); setEditing(false); setSubmitted(false); setFitRequest(v => v + 1);
-  }
-  function clear() {
-    setMode(null); setRectangle(null); setDrawing(false); setEditing(false); setSubmitted(false);
-  }
-  function startDraw() {
-    setEditing(false); setDrawing(true); setSubmitted(false);
-  }
-  function confirm() {
-    if (!selection) return;
-    setEditing(false); setSubmitted(true);
-    console.log('Selected region:', selection);
-    // Next stage: pass this selection to the geographical data pipeline.
-  }
+  const onChange = useCallback((bounds: BoundingBox) => { setRectangle(bounds); setPreview(null); }, []);
+  const shapeKey = mode === 'city' ? 'city' : JSON.stringify(shownRectangle);
 
-  const instruction = drawing ? 'Click and drag on the map to draw your rectangle. Release to select the overlap with the municipality.'
-    : editing ? 'Drag a white corner to resize, or the blue centre handle to move. The highlighted area updates when you release.'
-    : mode === 'city' ? 'The complete municipal area is selected. Draw a custom area to narrow the assessment.'
-    : mode === 'custom' ? 'Your custom region is selected. Use Edit area to move or resize it.'
-    : 'Choose the entire municipality or draw a rectangle for a smaller assessment.';
-  const shapeKey = mode === 'city' ? 'city' : `custom-${rectangle?.north}-${rectangle?.south}-${rectangle?.west}-${rectangle?.east}`;
-
-  return (
-    <section className="space-y-4 text-slate-900">
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <h2 className="text-lg font-semibold">1. Select assessment region</h2>
-        <p className="mt-1 text-sm text-slate-600">Only land and water within the municipal boundary can be selected.</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" className={mode === 'city' && !drawing ? PRIMARY : BUTTON} disabled={!boundary} onClick={selectCity}>Entire {geography.name}</button>
-          <button type="button" className={drawing ? PRIMARY : BUTTON} disabled={!boundary} onClick={() => drawing ? setDrawing(false) : startDraw()}>{drawing ? 'Cancel drawing' : 'Draw custom area'}</button>
-          <button type="button" className={editing ? PRIMARY : BUTTON} disabled={mode !== 'custom' || !rectangle || drawing} onClick={() => setEditing(v => !v)}>{editing ? 'Done editing' : 'Edit area'}</button>
-          <button type="button" className={BUTTON} disabled={!mode && !drawing} onClick={clear}>Clear selection</button>
-        </div>
-        <p aria-live="polite" className="mt-3 rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">{instruction}</p>
-        {loading && <p role="status" className="mt-2 text-sm text-slate-600">Loading municipal boundary…</p>}
-        {boundaryError && <div role="alert" className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-          <span>{boundaryError} Selection is disabled until the boundary is available.</span>
-          <button type="button" className={BUTTON} onClick={() => setRetry(v => v + 1)}>Retry boundary</button>
-        </div>}
-        <div className="relative z-0 mt-4 overflow-hidden rounded-lg border border-slate-200" aria-label="Municipal assessment map">
-          <MapContainer center={CENTER} zoom={geography.zoom} style={{ height: 'clamp(340px, 55vh, 640px)', width: '100%' }}>
-            <TileLayer attribution={geography.tileAttribution} url={geography.tileUrl} />
-            {boundary && <GeoJSON data={boundary} style={{ color: '#334155', weight: 2, fill: false, interactive: false }} />}
-            {selection && <GeoJSON key={shapeKey} data={selection.geometry} style={{ color: '#2563eb', weight: 2.5, fillColor: '#2563eb', fillOpacity: 0.25, interactive: false }} />}
-            {editing && rectangle && !drawing && <EditHandles bounds={rectangle} onChange={updateRectangle} />}
-            <DrawTool drawing={drawing} onDraw={onDraw} onStop={onStop} />
-            <FitCity boundary={boundary} request={fitRequest} />
-          </MapContainer>
-        </div>
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-700" aria-label="Map legend">
-          <span className="flex items-center gap-2"><span className="h-3 w-5 rounded-sm border-2 border-slate-700" />Municipal boundary</span>
-          <span className="flex items-center gap-2"><span className="h-3 w-5 rounded-sm border-2 border-blue-600 bg-blue-200" />Selected assessment area</span>
-          {editing && <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-sm border-2 border-blue-600 bg-white" />Resize handles</span>}
+  return <section className="space-y-5">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div><h2 className="font-semibold">Assessment area</h2><p className="text-sm text-slate-500">{selection ? `${selectionAreaKm2(selection).toFixed(2)} km² selected` : 'No area selected'}</p></div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={BUTTON} disabled={!boundary || busy} onClick={() => { setMode('city'); setDrawing(false); setPreview(null); setFitRequest(v => v + 1); }}>Entire city</button>
+          <button type="button" className={drawing ? PRIMARY : BUTTON} disabled={!boundary || busy} onClick={() => setDrawing(v => !v)}>{drawing ? 'Cancel drawing' : 'Draw new area'}</button>
         </div>
       </div>
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div><h2 className="text-lg font-semibold">2. Review selection</h2>
-            <p className="mt-1 text-sm text-slate-600">{selection ? selection.mode === 'city' ? `Entire ${geography.name} municipality` : 'Custom region clipped to the municipal boundary' : 'No valid assessment region selected yet.'}</p></div>
-          {selection && <div className="rounded-lg bg-blue-50 px-4 py-2 text-right"><p className="text-xs text-blue-800">Selected area</p><p className="text-xl font-semibold tabular-nums text-blue-950">{selectionAreaKm2(selection).toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 2 })} km²</p></div>}
-        </div>
-        {clipError ? <p role="alert" className="mt-3 text-sm text-red-700">{clipError}</p> : mode === 'custom' && rectangle && !selection && <p role="alert" className="mt-3 text-sm text-amber-800">This rectangle does not overlap the municipality. Move or resize it to continue.</p>}
-        {selection && <><p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">Data retrieval bounds · WGS84 degrees</p><div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {(['north','south','east','west'] as const).map(key => <div key={key} className="rounded-lg bg-slate-50 p-2.5"><p className="text-xs capitalize text-slate-500">{key}</p><p className="font-mono text-sm tabular-nums">{selection.selectedBounds[key].toFixed(6)}</p></div>)}
-        </div></>}
-        <div className="mt-4 flex flex-wrap items-center gap-3"><button type="button" disabled={!selection || drawing} className={PRIMARY} onClick={confirm}>Confirm region</button>
-          <p className="text-xs text-slate-500">Confirm the selection before loading its geographical data.</p></div>
-        {submitted && <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Region confirmed. You can now retrieve its geographical data.</p>}
+      {loading && <p role="status" className="px-4 pb-3 text-sm text-slate-500">Loading city boundary…</p>}
+      {boundaryError && <div role="alert" className="px-4 pb-3 text-sm text-red-700">{boundaryError} <button type="button" className="underline" onClick={() => setRetry(v => v + 1)}>Retry</button></div>}
+      <div className="relative z-0 border-y border-slate-200">
+        <MapContainer center={CENTER} zoom={geography.zoom} style={{ height: 'clamp(360px, 53vh, 610px)', width: '100%' }}>
+          <TileLayer attribution={geography.tileAttribution} url={geography.tileUrl} />
+          {boundary && <GeoJSON data={boundary} style={{ color: '#475569', weight: 2, fill: false, interactive: false }} />}
+          {selection && <GeoJSON key={shapeKey} data={selection.geometry} style={{ color: '#2563eb', weight: 2, fillColor: '#2563eb', fillOpacity: 0.24, interactive: false }} />}
+          {mode === 'custom' && rectangle && !drawing && !busy && <EditHandles bounds={rectangle} onChange={onChange} onPreview={setPreview} />}
+          {mode === 'custom' && shownRectangle && !selection && <Rectangle bounds={toLeafletBounds(shownRectangle)} pathOptions={{ color: '#b91c1c', fill: false, dashArray: '5 5', interactive: false }} />}
+          <DrawTool drawing={drawing && !busy} onDraw={onDraw} onStop={onStop} />
+          <FitCity boundary={boundary} request={fitRequest} />
+          <RefreshMap active={active} />
+        </MapContainer>
       </div>
-      {submitted && selection && <AssessmentSetup key={shapeKey} selection={selection} />}
-    </section>
-  );
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-slate-600">
+        <span>{drawing ? 'Drag on the map to draw an area.' : mode === 'city' ? 'Entire municipal boundary selected. Draw a smaller area if needed.' : 'Drag the corners to resize or the centre to move. Pan and zoom normally.'}</span>
+        <span className="flex items-center gap-2"><span className="h-3 w-4 border border-slate-500" /> City <span className="ml-2 h-3 w-4 border border-blue-600 bg-blue-200" /> Selection</span>
+      </div>
+      {!loading && boundary && !selection && <p role="alert" className="px-4 pb-3 text-sm text-red-700">The selection must overlap {geography.name}.</p>}
+    </div>
+    <AssessmentSetup selection={selection} selectionInProgress={drawing || preview !== null} onBusy={setBusy} onComplete={onComplete} />
+  </section>;
 }

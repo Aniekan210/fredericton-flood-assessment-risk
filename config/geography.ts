@@ -26,7 +26,16 @@ export const geography = {
         maxRows: 4100,
         maxColumns: 15000,
     },
-    overpass: { endpoints: ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'] },
+    overpass: {
+        endpoints: [
+            'https://overpass.private.coffee/api/interpreter',
+            'https://ovp.dresel.systems/api-na/interpreter',
+            'https://overpass-api.de/api/interpreter',
+        ],
+        userAgent: 'FrederictonFloodAssessment/1.0 (UNB student flood-risk prototype)',
+        timeoutMs: 65000,
+        cooldownMs: 30000,
+    },
     population: {
         endpoint: 'https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Canadian_Population_and_Dwelling_Counts_2021/FeatureServer/3/query',
         provider: 'Statistics Canada 2021 Census via Esri-hosted layer',

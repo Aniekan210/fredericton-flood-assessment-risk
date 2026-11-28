@@ -4,6 +4,7 @@ import { geography } from '../../config/geography';
 import type { BoundingBox } from '../../types/geography';
 import type { DatasetSource } from '../../types/terrain';
 import { QueryCache } from './cache';
+import { createOverpassClient } from './overpass-client';
 export type Tags = Record<string, string>;
 export type OsmNode = {
     type: 'node';
@@ -49,25 +50,24 @@ export function overpassQuery(bounds: BoundingBox): string {
     nwr["shop"~"^(supermarket|wholesale)$"](${b});
   );out body; >>; out skel qt;`;
 }
+const client = createOverpassClient({
+    ...geography.overpass,
+    userAgent: process.env.OSM_USER_AGENT?.trim() || geography.overpass.userAgent,
+});
 export async function getOsmData(bounds: BoundingBox) {
     const query = overpassQuery(bounds);
     return cache.get(JSON.stringify([geography.overpass.endpoints, query]), async () => {
-        const failures: string[] = [];
-        for (const endpoint of geography.overpass.endpoints) {
-            try {
-                const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ data: query }), cache: 'no-store', signal: AbortSignal.timeout(65000) });
-                if (!response.ok)
-                    throw new Error(`HTTP ${response.status}`);
-                const raw = await response.json() as OsmData;
-                if (!Array.isArray(raw.elements) || raw.remark)
-                    throw new Error(raw.remark ?? 'Invalid OSM response');
-                return { raw, source: { dataset: 'Roads, waterways, buildings and candidate facilities', provider: 'OpenStreetMap contributors (Overpass)', referenceDate: raw.osm3s?.timestamp_osm_base ?? null, retrievedAt: new Date().toISOString(), sourceUrl: endpoint } };
-            }
-            catch (error) {
-                failures.push(`${endpoint}: ${error instanceof Error ? error.message : String(error)}`);
-            }
-        }
-        throw new Error(`OpenStreetMap data unavailable. ${failures.join('; ')}`);
+        const { raw, endpoint } = await client.query(query);
+        return {
+            raw,
+            source: {
+                dataset: 'Roads, waterways, buildings and candidate facilities',
+                provider: 'OpenStreetMap contributors (Overpass)',
+                referenceDate: raw.osm3s?.timestamp_osm_base ?? null,
+                retrievedAt: new Date().toISOString(),
+                sourceUrl: endpoint,
+            },
+        };
     }, item => item.raw.elements.length);
 }
 // Duplicate elements can occur after recursive member retrieval; retain the richer record.
