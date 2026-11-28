@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { geography } from '../config/geography';
 
 const RegionSelector = dynamic(() => import('../components/map/RegionSelector'), {
   ssr: false,
@@ -13,7 +14,7 @@ export default function Home() {
       <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">FEC 2026 · River flooding</p>
-          <h1 className="text-3xl font-bold tracking-tight">Fredericton Flood Assessment</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{geography.name} Flood Assessment</h1>
           <p className="text-sm text-slate-600 sm:text-base">Define the geographical area for a simulated flood risk and emergency response assessment.</p>
         </header>
         <RegionSelector />

@@ -10,9 +10,12 @@
   },
   "dependencies": {
     "@turf/turf": "^7.4.0",
+    "geotiff": "^2.1.3",
     "leaflet": "^1.9.4",
     "leaflet-draw": "^1.0.4",
     "next": "16.4.6",
+    "osmtogeojson": "^3.0.0-beta.5",
+    "polygon-clipping": "^0.15.7",
     "proj4": "^2.23.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -30,5 +33,8 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "^0.8.15"
   }
 }
