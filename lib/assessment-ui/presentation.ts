@@ -67,6 +67,23 @@ export function presentResponse(plan: ResponsePlan, input: AssessmentInput): { s
   return { sections, features: { type: 'FeatureCollection', features } };
 }
 
+/** Filter only the display: full engine results, resource totals and exports remain intact. */
+export function presentActionableResponse(plan: ResponsePlan, input: AssessmentInput) {
+  const actionable = (action: ResponseAction) =>
+    action.status === 'FEASIBLE' || action.status === 'PARTIAL' || action.status === 'CONDITIONAL';
+  const visible = {
+    ...plan,
+    evacuation: plan.evacuation.filter(actionable),
+    rescue: plan.rescue.filter(actionable),
+    medical: plan.medical.filter(actionable),
+    supplies: plan.supplies.filter(actionable),
+  };
+  const hiddenActionCount = plan.evacuation.length + plan.rescue.length + plan.medical.length + plan.supplies.length
+    - visible.evacuation.length - visible.rescue.length - visible.medical.length - visible.supplies.length;
+  // Filter before registering map features, so hidden actions cannot clutter the map.
+  return { ...presentResponse(visible, input), hiddenActionCount };
+}
+
 // Accept worker records by original feature ID, while retaining compatibility with preview records.
 export function impactIds(records: unknown[]): Set<string> {
   const ids = new Set<string>();

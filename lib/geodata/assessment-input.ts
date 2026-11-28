@@ -20,17 +20,17 @@ export function buildAssessmentInput(data: GeographicalData, scenario: ScenarioP
     const infrastructure = { ...data.infrastructure, features: data.infrastructure.features.map(feature => {
             feature = { ...feature, id: feature.properties.id, properties: { ...feature.properties, name: feature.properties.name ?? feature.properties.id } };
             const capacity = shelterCapacities[feature.properties.id];
-            if (capacity === undefined) {
+            if (capacity === undefined || (capacity === 0 && feature.properties.type !== 'shelter')) {
                 if (!supplyFacilityIds.includes(feature.properties.id))
                     return feature;
-                if (!feature.properties.candidateSupplyFacility)
+                if (!feature.properties.candidateSupplyFacility && feature.properties.type !== 'food_distribution')
                     throw new Error('Invalid scenario supply facility.');
                 return { ...feature, properties: { ...feature.properties, type: 'food_distribution' as const, operationalStatus: null } };
             }
-            if (!feature.properties.candidateShelter || !Number.isInteger(capacity) || capacity <= 0)
+            if ((!feature.properties.candidateShelter && feature.properties.type !== 'shelter') || !Number.isInteger(capacity) || capacity < 0)
                 throw new Error('Invalid scenario shelter capacity.');
             // A user-designated scenario shelter is not a verified operational shelter.
             return { ...feature, properties: { ...feature.properties, type: 'shelter' as const, capacity, capacityUnit: 'people', operationalStatus: null } };
         }) };
-    return { ...data, infrastructure, scenario: { ...scenario, shelterCapacityOverrides: Object.entries(shelterCapacities).map(([facilityId, capacity]) => ({ facilityId, capacity })) } };
+    return { ...data, infrastructure, scenario: { ...scenario, shelterCapacityOverrides: Object.entries(shelterCapacities).filter(([facilityId, capacity]) => capacity > 0 || infrastructure.features.some(f => f.id === facilityId && f.properties.type === 'shelter')).map(([facilityId, capacity]) => ({ facilityId, capacity })) } };
 }

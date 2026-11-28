@@ -3,7 +3,7 @@ import { geography } from './geography';
 // Demonstration assumptions only. Actual resources must be supplied by the user.
 export const initialScenario: Omit<ScenarioParameters, 'waterSurfaceElevationMetres'> = {
     waterSurfaceVerticalDatum: geography.terrain.verticalDatum,
-    floodDurationHours: null,
+    floodDurationHours: 12,
     evacuationTimeMinutes: 120,
     responseDurationHours: 24,
     evacuationVehicles: 12,
