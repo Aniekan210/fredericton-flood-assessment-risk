@@ -1,8 +1,8 @@
 {
   "metadata": {
     "schemaVersion": "1.0",
-    "assessmentId": "70611a1b-dc0a-4344-a4c4-3048e5d7acfb",
-    "executionTimeMs": 6.753099999999989
+    "assessmentId": "06de2095-7bce-4d12-87a4-1e10d64a28a2",
+    "executionTimeMs": 5.065100000000001
   },
   "status": "PARTIAL",
   "summary": {
@@ -15,7 +15,277 @@
     "blockedRoadSegments": 1
   },
   "floodAssessment": {
-    "affectedAreas": null,
+    "affectedAreas": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "flood-0-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41986749000182,
+                  45.93425549212583
+                ],
+                [
+                  -66.41960976726904,
+                  45.93424966919827
+                ],
+                [
+                  -66.41960142152821,
+                  45.9344294953554
+                ],
+                [
+                  -66.41985914509232,
+                  45.934435318319274
+                ],
+                [
+                  -66.41986749000182,
+                  45.93425549212583
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 0,
+            "col": 1,
+            "depthMetres": 2,
+            "severity": "CRITICAL",
+            "insideSelectedRegion": false
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-0-2",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41960976726904,
+                  45.93424966919827
+                ],
+                [
+                  -66.41935204461552,
+                  45.93424384569007
+                ],
+                [
+                  -66.41934369804342,
+                  45.93442367181086
+                ],
+                [
+                  -66.41960142152821,
+                  45.9344294953554
+                ],
+                [
+                  -66.41960976726904,
+                  45.93424966919827
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 0,
+            "col": 2,
+            "depthMetres": 1,
+            "severity": "HIGH",
+            "insideSelectedRegion": false
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-1-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41987583483206,
+                  45.93407566592551
+                ],
+                [
+                  -66.41961811293052,
+                  45.93406984303427
+                ],
+                [
+                  -66.41960976726904,
+                  45.93424966919827
+                ],
+                [
+                  -66.41986749000182,
+                  45.93425549212583
+                ],
+                [
+                  -66.41987583483206,
+                  45.93407566592551
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 1,
+            "col": 1,
+            "depthMetres": 2,
+            "severity": "CRITICAL",
+            "insideSelectedRegion": true
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-1-2",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41961811293052,
+                  45.93406984303427
+                ],
+                [
+                  -66.41936039110831,
+                  45.93406401956239
+                ],
+                [
+                  -66.41935204461552,
+                  45.93424384569007
+                ],
+                [
+                  -66.41960976726904,
+                  45.93424966919827
+                ],
+                [
+                  -66.41961811293052,
+                  45.93406984303427
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 1,
+            "col": 2,
+            "depthMetres": 1,
+            "severity": "HIGH",
+            "insideSelectedRegion": true
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-2-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41988417958298,
+                  45.93389583971833
+                ],
+                [
+                  -66.41962645851275,
+                  45.93389001686342
+                ],
+                [
+                  -66.41961811293052,
+                  45.93406984303427
+                ],
+                [
+                  -66.41987583483206,
+                  45.93407566592551
+                ],
+                [
+                  -66.41988417958298,
+                  45.93389583971833
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 2,
+            "col": 1,
+            "depthMetres": 2,
+            "severity": "CRITICAL",
+            "insideSelectedRegion": true
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-3-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41989252425462,
+                  45.93371601350429
+                ],
+                [
+                  -66.41963480401566,
+                  45.933710190685694
+                ],
+                [
+                  -66.41962645851275,
+                  45.93389001686342
+                ],
+                [
+                  -66.41988417958298,
+                  45.93389583971833
+                ],
+                [
+                  -66.41989252425462,
+                  45.93371601350429
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 3,
+            "col": 1,
+            "depthMetres": 1,
+            "severity": "HIGH",
+            "insideSelectedRegion": true
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-4-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41990086884695,
+                  45.93353618728338
+                ],
+                [
+                  -66.41964314943925,
+                  45.93353036450111
+                ],
+                [
+                  -66.41963480401566,
+                  45.933710190685694
+                ],
+                [
+                  -66.41989252425462,
+                  45.93371601350429
+                ],
+                [
+                  -66.41990086884695,
+                  45.93353618728338
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 4,
+            "col": 1,
+            "depthMetres": 1,
+            "severity": "HIGH",
+            "insideSelectedRegion": true
+          }
+        }
+      ]
+    },
     "floodedCells": [
       {
         "row": 0,
