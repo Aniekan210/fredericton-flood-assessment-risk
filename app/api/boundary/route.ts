@@ -15,7 +15,7 @@ export async function GET() {
 
   try {
     const response = await fetch(url, {
-      next: { revalidate: 86400 },
+      next: { revalidate: 28800 },
       signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`Boundary service returned ${response.status}`);

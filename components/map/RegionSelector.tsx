@@ -7,6 +7,7 @@ import 'leaflet-draw';
 import 'leaflet-draw/dist/leaflet.draw.css';
 import { MapContainer, TileLayer, GeoJSON, Marker, useMap } from 'react-leaflet';
 import type { BoundingBox, RegionGeometry, RegionSelection } from '../../types/geography';
+import TerrainPreview from './TerrainPreview';
 import { citySelection, clipSelection, mergeBoundary, selectionAreaKm2 } from '../../lib/geodata/selection';
 
 const CENTER: L.LatLngTuple = [45.9636, -66.6431];
@@ -214,9 +215,10 @@ export default function RegionSelector() {
           {(['north','south','east','west'] as const).map(key => <div key={key} className="rounded-lg bg-slate-50 p-2.5"><p className="text-xs capitalize text-slate-500">{key}</p><p className="font-mono text-sm tabular-nums">{selection.selectedBounds[key].toFixed(6)}</p></div>)}
         </div></>}
         <div className="mt-4 flex flex-wrap items-center gap-3"><button type="button" disabled={!selection || drawing} className={PRIMARY} onClick={confirm}>Confirm region</button>
-          <p className="text-xs text-slate-500">Data retrieval and assessment integration will be added in the next stage.</p></div>
-        {submitted && <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Region confirmed. Its clipped geometry and bounds are available in the browser console.</p>}
+          <p className="text-xs text-slate-500">Confirm the selection before loading its terrain data.</p></div>
+        {submitted && <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Region confirmed. You can now retrieve its terrain data.</p>}
       </div>
+      {submitted && selection && <TerrainPreview key={shapeKey} selection={selection} />}
     </section>
   );
 }
