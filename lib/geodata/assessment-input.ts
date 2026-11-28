@@ -18,6 +18,7 @@ export function buildAssessmentInput(data: GeographicalData, scenario: ScenarioP
     if (scenario.evacuationVehicles > 0 && scenario.capacityPerVehicle <= 0)
         throw new Error('Enter a positive vehicle capacity.');
     const infrastructure = { ...data.infrastructure, features: data.infrastructure.features.map(feature => {
+            feature = { ...feature, id: feature.properties.id, properties: { ...feature.properties, name: feature.properties.name ?? feature.properties.id } };
             const capacity = shelterCapacities[feature.properties.id];
             if (capacity === undefined) {
                 if (!supplyFacilityIds.includes(feature.properties.id))
@@ -31,5 +32,5 @@ export function buildAssessmentInput(data: GeographicalData, scenario: ScenarioP
             // A user-designated scenario shelter is not a verified operational shelter.
             return { ...feature, properties: { ...feature.properties, type: 'shelter' as const, capacity, capacityUnit: 'people', operationalStatus: null } };
         }) };
-    return { ...data, infrastructure, scenario };
+    return { ...data, infrastructure, scenario: { ...scenario, shelterCapacityOverrides: Object.entries(shelterCapacities).map(([facilityId, capacity]) => ({ facilityId, capacity })) } };
 }

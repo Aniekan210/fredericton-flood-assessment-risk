@@ -7,19 +7,16 @@ export type RoadNode = {
 };
 export type RoadSegment = {
     id: string;
-    osmWayId: string;
+    osmWayId: string | null;
     startNodeId: string;
     endNodeId: string;
-    geometry: [
-        number,
-        number
-    ][];
+    geometry: { type: 'LineString'; coordinates: [number, number][] }; 
     lengthMetres: number;
     speedLimitKmh: number | null;
     roadType: string;
     oneWay: boolean | null;
-    isBridge: boolean | null;
-    isTunnel: boolean | null;
+    isBridge: boolean;
+    isTunnel: boolean;
     deckElevationMetres: number | null;
     gridCells: GridCell[];
 };
@@ -29,7 +26,7 @@ export type RoadNetwork = {
 };
 export type Community = {
     id: string;
-    name: string | null;
+    name: string;
     population: number | null;
     boundary: Polygon | MultiPolygon;
     populationReferenceYear: number;
@@ -47,7 +44,7 @@ export type Community = {
 export type InfrastructureType = 'residential' | 'commercial' | 'hospital' | 'clinic' | 'shelter' | 'fire_station' | 'police_station' | 'water_treatment' | 'food_distribution' | 'school' | 'other';
 export type InfrastructureProperties = {
     id: string;
-    name: string | null;
+    name: string;
     type: InfrastructureType;
     material: string | null;
     capacity: number | null;
@@ -60,7 +57,7 @@ export type InfrastructureProperties = {
     candidateShelter: boolean;
     candidateSupplyFacility: boolean;
 };
-export type Infrastructure = FeatureCollection<Geometry, InfrastructureProperties>;
+export type Infrastructure = Omit<FeatureCollection<Exclude<Geometry, { type: 'GeometryCollection' }>, InfrastructureProperties>, 'features'> & { features: (FeatureCollection<Exclude<Geometry, { type: 'GeometryCollection' }>, InfrastructureProperties>['features'][number] & { id: string })[] };
 export type ResourceLocation = {
     id: string;
     nodeId: string;
@@ -100,7 +97,7 @@ export type GeographicalData = TerrainData & {
     infrastructure: Infrastructure;
 };
 export type AssessmentInput = GeographicalData & {
-    scenario: ScenarioParameters;
+    scenario: ScenarioParameters & { shelterCapacityOverrides: { facilityId: string; capacity: number | null }[] };
 };
 export type DataWarning = {
     code: string;
@@ -146,6 +143,7 @@ export type MedicalAction = ResponseAction & {
     ambulancesAllocated: number;
 };
 export type SupplyAction = ResponseAction & {
+    deploymentLocationId?: string | null;
     distributionFacilityId: string | null;
     foodRequiredMeals: number | null;
     foodAllocatedMeals: number;
@@ -167,14 +165,20 @@ export type AlternativePlan = ResponsePlan & {
     name: string;
     summary: Record<string, unknown>;
 };
-// Grid severity and detailed infrastructure result shapes remain subject to the worker's actual output.
+export type FloodSeverity = 'NONE' | 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL' | 'UNKNOWN';
+export type FloodCell = GridCell & { depthMetres: number; severity: FloodSeverity; insideSelectedRegion: boolean };
+export type GridMetadata = Omit<TerrainData['terrain'], 'elevations'>;
+export type InfrastructureStatus = 'DIRECTLY_AFFECTED' | 'INDIRECTLY_AFFECTED' | 'AVAILABLE' | 'UNKNOWN';
+export type ImpactRecord = { id: string; status?: InfrastructureStatus; geometry?: Geometry; maximumFloodDepthMetres?: number | null; insideSelectedRegion?: boolean; reason?: string; passable?: boolean | null };
+export type FailedAssessment = { status: 'FAILED'; errors: string[]; warnings: unknown[]; assumptions: unknown[] };
+// Preview and worker share the successful result envelope. Worker failures are separate.
 export type AssessmentOutput = {
     metadata: {
         schemaVersion: string;
         assessmentId: string;
         executionTimeMs: number;
     };
-    status: string;
+    status: 'PARTIAL' | 'PREVIEW';
     summary: {
         affectedAreaSqMetres: number | null;
         affectedAreaPercentage: number | null;
@@ -185,13 +189,17 @@ export type AssessmentOutput = {
         maximumFloodDepthMetres: number | null;
     };
     floodAssessment: {
-        affectedAreas: FeatureCollection;
+        affectedAreas: FeatureCollection | null;
+        floodedCells?: FloodCell[];
         floodDepthGrid: (number | null)[][];
-        floodSeverityGrid: unknown[][];
+        floodSeverityGrid: FloodSeverity[][];
         affectedCommunities: unknown[];
-        gridMetadata: unknown;
+        gridMetadata: GridMetadata;
     };
     infrastructureAssessment: {
+        buildings?: ImpactRecord[];
+        roads?: ImpactRecord[];
+        availableFacilities?: ImpactRecord[];
         affectedBuildings: unknown[];
         affectedFacilities: unknown[];
         blockedRoads: unknown[];
@@ -200,6 +208,9 @@ export type AssessmentOutput = {
     };
     emergencyResponse: ResponsePlan & {
         alternatives: AlternativePlan[];
+        id?: string;
+        name?: string;
+        summary?: Record<string, unknown>;
     };
     warnings: {
         code: string;

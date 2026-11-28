@@ -36,7 +36,7 @@ export function buildInfrastructure(features: FeatureCollection, terrain: Terrai
     const result: Infrastructure = { type: 'FeatureCollection', features: [] };
     for (const feature of features.features) {
         const tags = tagsOf(feature);
-        if (!feature.geometry || !(tags.building || tags.amenity || tags.emergency === 'assembly_point' || tags.man_made || tags.shop))
+        if (!feature.geometry || feature.geometry.type === 'GeometryCollection' || !(tags.building || tags.amenity || tags.emergency === 'assembly_point' || tags.man_made || tags.shop))
             continue;
         const id = featureId(feature);
         if (id === 'osm:')
@@ -48,7 +48,7 @@ export function buildInfrastructure(features: FeatureCollection, terrain: Terrai
         const capacity = type === 'hospital' ? tags['capacity:beds'] : type === 'shelter' ? tags.capacity : undefined;
         const numeric = capacity && /^\d+$/.test(capacity) ? Number(capacity) : null;
         const candidateShelter = tags.amenity === 'shelter' || tags.amenity === 'community_centre' || tags.emergency === 'assembly_point' || type === 'school';
-        result.features.push({ type: 'Feature', id, geometry: feature.geometry, properties: { id, name: tags.name ?? null, type, material: tags['building:material'] ?? null, capacity: numeric, capacityUnit: numeric === null ? null : type === 'hospital' ? 'beds' : 'people', serviceArea: null, operationalStatus: null, gridCells, accessNodeIds: access.forGeometry(feature.geometry), isBuilding: Boolean(tags.building && tags.building !== 'no'), candidateShelter, candidateSupplyFacility: ['supermarket', 'wholesale'].includes(tags.shop) } });
+        result.features.push({ type: 'Feature', id, geometry: feature.geometry, properties: { id, name: tags.name ?? id, type, material: tags['building:material'] ?? null, capacity: numeric, capacityUnit: numeric === null ? null : type === 'hospital' ? 'beds' : 'people', serviceArea: null, operationalStatus: null, gridCells, accessNodeIds: access.forGeometry(feature.geometry), isBuilding: Boolean(tags.building && tags.building !== 'no'), candidateShelter, candidateSupplyFacility: ['supermarket', 'wholesale'].includes(tags.shop) } });
     }
     return result;
 }

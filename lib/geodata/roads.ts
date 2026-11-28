@@ -15,8 +15,8 @@ export function parseSpeed(value: string | undefined): number | null {
     const speed = Number(match[1]) * (match[2]?.toLowerCase() === 'mph' ? 1.609344 : 1);
     return speed > 0 ? speed : null;
 }
-function roadFlag(value: string | undefined): boolean | null {
-    return value === undefined ? null : value === 'no' ? false : true;
+function roadFlag(value: string | undefined): boolean {
+    return value !== undefined && value !== 'no' && value !== '0' && value !== 'false';
 }
 function roadDirection(tags: Record<string, string>): {
     reverse: boolean;
@@ -66,7 +66,7 @@ export function buildRoadNetwork(raw: OsmData, terrain: TerrainGrid): RoadNetwor
             const startNodeId = `osm:node:${a.id}`, endNodeId = `osm:node:${b.id}`;
             nodes.set(startNodeId, { id: startNodeId, latitude: a.lat, longitude: a.lon });
             nodes.set(endNodeId, { id: endNodeId, latitude: b.lat, longitude: b.lon });
-            segments.push({ id: `osm:way:${way.id}:${i - 1}`, osmWayId: String(way.id), startNodeId, endNodeId, geometry, lengthMetres, speedLimitKmh: parseSpeed(tags.maxspeed), roadType: tags.highway, oneWay: direction.oneWay, isBridge: roadFlag(tags.bridge), isTunnel: roadFlag(tags.tunnel), deckElevationMetres: null, gridCells });
+            segments.push({ id: `osm:way:${way.id}:${i - 1}`, osmWayId: String(way.id), startNodeId, endNodeId, geometry: { type: 'LineString', coordinates: geometry }, lengthMetres, speedLimitKmh: parseSpeed(tags.maxspeed), roadType: tags.highway, oneWay: direction.oneWay, isBridge: roadFlag(tags.bridge), isTunnel: roadFlag(tags.tunnel), deckElevationMetres: null, gridCells });
         }
     }
     return { nodes: [...nodes.values()], segments };

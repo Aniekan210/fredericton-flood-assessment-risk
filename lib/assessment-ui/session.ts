@@ -7,6 +7,6 @@ export type AssessmentSession = {
   input: AssessmentInput;
   output: AssessmentOutput;
   mode: 'preview' | 'assessment';
-  dataKind: 'collected' | 'synthetic';
+  dataKind: 'collected' | 'synthetic' | 'engine-fixture';
   dataWarnings: DataWarning[];
 };

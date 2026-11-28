@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { geography } from '../../config/geography';
 import { initialScenario, initialWaterElevationMetres } from '../../config/scenario';
 import { fetchGeography, runSelectedAssessment } from '../../lib/assessment-ui/run';
+import { openEngineExample } from '../../lib/assessment-ui/engine-example';
 import { syntheticPreview } from '../../lib/assessment-ui/synthetic';
 import type { AssessmentSession } from '../../lib/assessment-ui/session';
 import type { RegionSelection } from '../../types/geography';
@@ -44,6 +45,8 @@ export default function AssessmentSetup({ selection, selectionInProgress, onBusy
   const [cache, setCache] = useState<Cached | null>(null);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => { if (!busy) return; const started = Date.now(); setElapsed(0); const timer = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000); return () => clearInterval(timer); }, [busy]);
   const [error, setError] = useState('');
   const [overrideKey, setOverrideKey] = useState('');
   const controller = useRef<AbortController | null>(null);
@@ -65,7 +68,7 @@ export default function AssessmentSetup({ selection, selectionInProgress, onBusy
     setBusy(true); onBusy(true);
     try {
       setProgress('Retrieving terrain, roads, buildings and population…');
-      const collected = cache?.key === requestKey && cache.expiresAt > Date.now() ? cache.result : await fetchGeography(selection, cellSize, bufferMetres, abort.signal);
+      const collected = cache?.key === requestKey && cache.expiresAt > Date.now() ? cache.result : await fetchGeography(selection, cellSize, bufferMetres, abort.signal, setProgress);
       if (abort.signal.aborted) return;
       setCache({ key: requestKey, result: collected, expiresAt: cache?.key === requestKey && cache.expiresAt > Date.now() ? cache.expiresAt : Date.now() + geography.cacheHours * 3600000 });
       const chosenShelters = overrideKey === requestKey ? shelters : {};
@@ -73,11 +76,12 @@ export default function AssessmentSetup({ selection, selectionInProgress, onBusy
       const nodeId = overrideKey === requestKey && collected.data.roads.nodes.some(n => n.id === startNode) ? startNode : '';
       const resourceLocations = nodeId ? [{ id: 'scenario:resource:1', nodeId, evacuationVehicles: scenario.evacuationVehicles, rescueTeams: scenario.rescueTeams, medicalTeams: scenario.medicalTeams, ambulances: scenario.ambulances, foodSupplies: scenario.foodSupplies, waterLitres: scenario.waterLitres }] : [];
       const params: ScenarioParameters = { ...scenario, waterSurfaceElevationMetres: Number(water), resourceLocations };
-      setProgress('Preparing assessment and preview…');
+      setProgress('Running flood assessment…');
+      await new Promise<void>(resolve => setTimeout(resolve, 0));
       const session = await runSelectedAssessment(selection, collected, params, chosenShelters, chosenSupplies);
       if (!abort.signal.aborted) onComplete(session);
     } catch (e) {
-      if (!abort.signal.aborted) setError(e instanceof Error ? e.message : 'Assessment preparation failed.');
+      if (!abort.signal.aborted) setError(e instanceof Error ? e.message : 'Assessment failed.');
     } finally {
       controller.current = null; setBusy(false); onBusy(false); setProgress('');
     }
@@ -106,13 +110,14 @@ export default function AssessmentSetup({ selection, selectionInProgress, onBusy
           <details><summary className="cursor-pointer text-sm font-medium">Scenario shelters ({candidateShelters.length})</summary><p className="my-2 text-xs text-slate-500">Enter assumed capacity to designate a candidate as a shelter for this scenario. Not verified availability.</p><div className="max-h-52 space-y-2 overflow-y-auto">{candidateShelters.map(f => <label key={f.properties.id} className="flex items-center justify-between gap-3 text-sm">{f.properties.name ?? f.properties.id}<input className="w-24 rounded border border-slate-300 p-2" type="number" min={1} step={1} aria-label={`Capacity for ${f.properties.name ?? f.properties.id}`} placeholder="People" value={overrideKey === requestKey ? shelters[f.properties.id] ?? '' : ''} onChange={e => { const value = e.target.value; changeOverrides(); setShelters(old => { const next = overrideKey === requestKey ? { ...old } : {}; if (value) next[f.properties.id] = Number(value); else delete next[f.properties.id]; return next; }); }} /></label>)}</div></details>
           <details><summary className="cursor-pointer text-sm font-medium">Scenario supply sites ({supplyCandidates.length})</summary><div className="mt-2 max-h-52 space-y-2 overflow-y-auto">{supplyCandidates.map(f => <label className="flex gap-2 text-sm" key={f.properties.id}><input type="checkbox" checked={overrideKey === requestKey && supplyFacilities.includes(f.properties.id)} onChange={e => { const checked = e.target.checked; changeOverrides(); setSupplyFacilities(old => { const list = overrideKey === requestKey ? old : []; return checked ? [...list, f.properties.id] : list.filter(id => id !== f.properties.id); }); }} />{f.properties.name ?? f.properties.id}</label>)}</div></details>
         </div>}
-        {!result && <p className="mt-3 text-xs text-slate-500">Candidate shelters, supply sites and resource locations become configurable once geographical data has been retrieved.</p>}
+        {!result && <p className="mt-3 text-xs text-slate-500">Candidate shelters, supply sites and resource locations become configurable after the first assessment retrieves data. Return to Setup to configure them and rerun. Without mapped resources or verified capacities, some response plans may be infeasible.</p>}
       </details>
     </fieldset>
     {error && <div role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-800"><p>{error}</p>{selection && <button type="button" className="mt-2 underline" onClick={previewWithoutData}>Open synthetic preview instead</button>}</div>}
+    {busy && <div className="mt-4 overflow-hidden rounded bg-slate-100 p-3" aria-live="polite"><div className="flex items-center gap-3 text-sm text-slate-700"><span className="h-4 w-4 animate-spin rounded-full border-2 border-blue-700 border-t-transparent" aria-hidden="true"/>{progress} <span className="ml-auto tabular-nums">{elapsed}s</span></div><p className="mt-1 text-xs text-slate-500">External data providers may take longer for large areas. Matching queries are cached.</p></div>}
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-      <p role="status" className="text-sm text-slate-600">{busy ? progress : result ? 'Geographical data ready to reuse for this area.' : 'Data is retrieved automatically when you run the assessment.'}</p>
-      <div className="flex gap-2">{busy && <button type="button" className="rounded-md border border-slate-300 px-3 py-2 text-sm" onClick={() => { controller.current?.abort(); setError('Data retrieval cancelled. Retry or open a synthetic preview.'); }}>Cancel</button>}<button type="submit" disabled={!selection || selectionInProgress || busy} className="rounded-md bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-40">{busy ? 'Running…' : 'Run assessment'}</button></div>
+      <p role="status" className="text-sm text-slate-600">{busy ? `${progress} (${elapsed}s)` : result ? 'Geographical data ready to reuse for this area.' : 'Data is retrieved automatically when you run the assessment.'}</p>
+      <div className="flex flex-wrap gap-2">{!busy && <button type="button" className="rounded-md border border-slate-300 px-3 py-2 text-sm" onClick={() => { void openEngineExample().then(onComplete).catch(e => setError(e instanceof Error ? e.message : 'Could not open test example.')); }}>View engine test example</button>}{busy && <button type="button" className="rounded-md border border-slate-300 px-3 py-2 text-sm" onClick={() => { controller.current?.abort(); setError('Assessment cancelled. Retry or open a synthetic preview.'); }}>Cancel</button>}<button type="submit" disabled={!selection || selectionInProgress || busy} className="rounded-md bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-40">{busy ? 'Running…' : 'Run assessment'}</button></div>
     </div>
   </form>;
 }

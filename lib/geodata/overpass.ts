@@ -38,7 +38,7 @@ const cache = new QueryCache<{
 }>(4, 500000);
 export function overpassQuery(bounds: BoundingBox): string {
     const b = `${bounds.south},${bounds.west},${bounds.north},${bounds.east}`;
-    return `[out:json][timeout:60];(
+    return `[out:json][timeout:20];(
     way["highway"](${b});
     nwr["building"](${b});
     nwr["waterway"="river"](${b});

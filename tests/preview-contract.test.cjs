@@ -12,7 +12,7 @@ function fixture() {
     terrain:{rows,columns,cellSize:20,origin:{x:0,y:100},crs:'EPSG:2953',verticalDatum:'CGVD2013',noDataValue:null,elevations:Array.from({length:rows},()=>Array(columns).fill(4))},
     region:{selectedCellMask:Array.from({length:rows},()=>Array(columns).fill(true))},
     rivers:{cells:[{row:2,col:2}]},
-    roads:{segments:[{id:'road:1',geometry:[[0,0],[0.001,0]],gridCells:[{row:2,col:2}]}]},
+    roads:{segments:[{id:'road:1',geometry:{type:'LineString',coordinates:[[0,0],[0.001,0]]},gridCells:[{row:2,col:2}]}]},
     communities:[{id:'community:1',name:'Sample community',population:100,boundary:polygon,totalAreaSqMetres:10000,gridCells:cells.map(c=>({...c,coverageFraction:1}))}],
     infrastructure:{type:'FeatureCollection',features:[{type:'Feature',id:'building:1',geometry:{type:'Point',coordinates:[0,0]},properties:{id:'building:1',type:'residential',isBuilding:true,gridCells:[{row:1,col:1}]}}]},
     scenario:{...initialScenario,waterSurfaceElevationMetres:7},

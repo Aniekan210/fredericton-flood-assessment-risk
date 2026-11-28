@@ -1,0 +1,987 @@
+{
+  "metadata": {
+    "schemaVersion": "1.0",
+    "sources": [
+      {
+        "dataset": "all",
+        "provider": "Synthetic test fixture",
+        "referenceDate": null,
+        "retrievedAt": null,
+        "sourceUrl": null
+      }
+    ]
+  },
+  "region": {
+    "selectedBounds": {
+      "north": 45.934255492125835,
+      "south": 45.933501241880286,
+      "east": -66.4183211547947,
+      "west": -66.41990086884695
+    },
+    "processingBounds": {
+      "north": 45.93444114070252,
+      "south": 45.933315589640806,
+      "east": -66.41805508180926,
+      "west": -66.42016693201573
+    },
+    "bufferMetres": 20,
+    "selectedCellMask": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  "terrain": {
+    "elevations": [
+      [
+        2,
+        3,
+        4,
+        8,
+        9,
+        9,
+        9,
+        9
+      ],
+      [
+        2,
+        3,
+        4,
+        8,
+        3,
+        3,
+        8,
+        9
+      ],
+      [
+        2,
+        3,
+        5,
+        8,
+        3,
+        3,
+        8,
+        9
+      ],
+      [
+        2,
+        4,
+        5,
+        8,
+        8,
+        8,
+        8,
+        9
+      ],
+      [
+        2,
+        4,
+        7,
+        8,
+        9,
+        9,
+        9,
+        9
+      ],
+      [
+        2,
+        6,
+        7,
+        8,
+        9,
+        9,
+        9,
+        9
+      ]
+    ],
+    "rows": 6,
+    "columns": 8,
+    "cellSize": 20,
+    "origin": {
+      "x": 700000,
+      "y": 5090000
+    },
+    "crs": "EPSG:32619",
+    "verticalDatum": "CGVD2013",
+    "noDataValue": null
+  },
+  "rivers": {
+    "geometry": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.4201168687357,
+                  45.93444114070252
+                ],
+                [
+                  -66.42016693201573,
+                  45.933362183220915
+                ],
+                [
+                  -66.41990921336,
+                  45.933356361055615
+                ],
+                [
+                  -66.41985914509232,
+                  45.93443531831928
+                ],
+                [
+                  -66.4201168687357,
+                  45.93444114070252
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    },
+    "cells": [
+      {
+        "row": 0,
+        "col": 0
+      },
+      {
+        "row": 1,
+        "col": 0
+      },
+      {
+        "row": 2,
+        "col": 0
+      },
+      {
+        "row": 3,
+        "col": 0
+      },
+      {
+        "row": 4,
+        "col": 0
+      },
+      {
+        "row": 5,
+        "col": 0
+      }
+    ]
+  },
+  "roads": {
+    "nodes": [
+      {
+        "id": "N1",
+        "longitude": -66.41974280125835,
+        "latitude": 45.93416266764441
+      },
+      {
+        "id": "N2",
+        "longitude": -66.41922735678266,
+        "latitude": 45.93415102066431
+      },
+      {
+        "id": "N3",
+        "longitude": -66.41924405044091,
+        "latitude": 45.93379136843159
+      },
+      {
+        "id": "N4",
+        "longitude": -66.41847088930987,
+        "latitude": 45.93377389382463
+      },
+      {
+        "id": "N5",
+        "longitude": -66.41896963466375,
+        "latitude": 45.9341451963033
+      },
+      {
+        "id": "N6",
+        "longitude": -66.41847923851383,
+        "latitude": 45.93359406780698
+      },
+      {
+        "id": "N7",
+        "longitude": -66.41925239715107,
+        "latitude": 45.93361154230493
+      }
+    ],
+    "segments": [
+      {
+        "id": "R1",
+        "osmWayId": null,
+        "startNodeId": "N1",
+        "endNodeId": "N2",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41974280125835,
+              45.93416266764441
+            ],
+            [
+              -66.41922735678266,
+              45.93415102066431
+            ]
+          ]
+        },
+        "lengthMetres": 40.0,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 1,
+            "col": 1
+          },
+          {
+            "row": 1,
+            "col": 2
+          },
+          {
+            "row": 1,
+            "col": 3
+          }
+        ]
+      },
+      {
+        "id": "R2",
+        "osmWayId": null,
+        "startNodeId": "N2",
+        "endNodeId": "N3",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41922735678266,
+              45.93415102066431
+            ],
+            [
+              -66.41924405044091,
+              45.93379136843159
+            ]
+          ]
+        },
+        "lengthMetres": 40.0,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 1,
+            "col": 3
+          },
+          {
+            "row": 2,
+            "col": 3
+          },
+          {
+            "row": 3,
+            "col": 3
+          }
+        ]
+      },
+      {
+        "id": "R3",
+        "osmWayId": null,
+        "startNodeId": "N3",
+        "endNodeId": "N4",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41924405044091,
+              45.93379136843159
+            ],
+            [
+              -66.41847088930987,
+              45.93377389382463
+            ]
+          ]
+        },
+        "lengthMetres": 60.0,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 3,
+            "col": 3
+          },
+          {
+            "row": 3,
+            "col": 4
+          },
+          {
+            "row": 3,
+            "col": 5
+          },
+          {
+            "row": 3,
+            "col": 6
+          }
+        ]
+      },
+      {
+        "id": "R4",
+        "osmWayId": null,
+        "startNodeId": "N2",
+        "endNodeId": "N5",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41922735678266,
+              45.93415102066431
+            ],
+            [
+              -66.41896963466375,
+              45.9341451963033
+            ]
+          ]
+        },
+        "lengthMetres": 20.0,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 1,
+            "col": 3
+          },
+          {
+            "row": 1,
+            "col": 4
+          }
+        ]
+      },
+      {
+        "id": "R5",
+        "osmWayId": null,
+        "startNodeId": "N4",
+        "endNodeId": "N6",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41847088930987,
+              45.93377389382463
+            ],
+            [
+              -66.41847923851383,
+              45.93359406780698
+            ]
+          ]
+        },
+        "lengthMetres": 20.0,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 3,
+            "col": 6
+          },
+          {
+            "row": 4,
+            "col": 6
+          }
+        ]
+      },
+      {
+        "id": "R6",
+        "osmWayId": null,
+        "startNodeId": "N3",
+        "endNodeId": "N7",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41924405044091,
+              45.93379136843159
+            ],
+            [
+              -66.41925239715107,
+              45.93361154230493
+            ]
+          ]
+        },
+        "lengthMetres": 20.0,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 3,
+            "col": 3
+          },
+          {
+            "row": 4,
+            "col": 3
+          }
+        ]
+      }
+    ]
+  },
+  "communities": [
+    {
+      "id": "C1",
+      "name": "Riverside (synthetic dry pickup at N2)",
+      "population": 120,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -66.41986749000182,
+              45.934255492125835
+            ],
+            [
+              -66.41988417958298,
+              45.93389583971833
+            ],
+            [
+              -66.41936873752181,
+              45.933884193427865
+            ],
+            [
+              -66.41935204461552,
+              45.93424384569006
+            ],
+            [
+              -66.41986749000182,
+              45.934255492125835
+            ]
+          ]
+        ]
+      },
+      "vulnerability": {
+        "elderlyPopulation": null,
+        "childPopulation": null,
+        "limitedMobilityPopulation": null
+      },
+      "gridCells": [
+        {
+          "row": 1,
+          "col": 1,
+          "coverageFraction": 1
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "coverageFraction": 1
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "coverageFraction": 1
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "coverageFraction": 1
+        }
+      ],
+      "accessNodeIds": [
+        "N2"
+      ],
+      "populationReferenceYear": null,
+      "totalAreaSqMetres": 1600
+    },
+    {
+      "id": "C2",
+      "name": "Protected Basin",
+      "population": 80,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -66.41909432204133,
+              45.9342380216012
+            ],
+            [
+              -66.41911101661017,
+              45.933878369411666
+            ],
+            [
+              -66.41859557502488,
+              45.93386671963735
+            ],
+            [
+              -66.41857887713091,
+              45.93422637168154
+            ],
+            [
+              -66.41909432204133,
+              45.9342380216012
+            ]
+          ]
+        ]
+      },
+      "vulnerability": {
+        "elderlyPopulation": null,
+        "childPopulation": null,
+        "limitedMobilityPopulation": null
+      },
+      "gridCells": [
+        {
+          "row": 1,
+          "col": 4,
+          "coverageFraction": 1
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "coverageFraction": 1
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "coverageFraction": 1
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "coverageFraction": 1
+        }
+      ],
+      "accessNodeIds": [
+        "N5"
+      ],
+      "populationReferenceYear": null,
+      "totalAreaSqMetres": 1600
+    },
+    {
+      "id": "C3",
+      "name": "High Ground",
+      "population": 60,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -66.41936873752181,
+              45.933884193427865
+            ],
+            [
+              -66.41938543011086,
+              45.93352454113821
+            ],
+            [
+              -66.41886999169199,
+              45.93351289267052
+            ],
+            [
+              -66.41885329577786,
+              45.93387254481483
+            ],
+            [
+              -66.41936873752181,
+              45.933884193427865
+            ]
+          ]
+        ]
+      },
+      "vulnerability": {
+        "elderlyPopulation": null,
+        "childPopulation": null,
+        "limitedMobilityPopulation": null
+      },
+      "gridCells": [
+        {
+          "row": 3,
+          "col": 3,
+          "coverageFraction": 1
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "coverageFraction": 1
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "coverageFraction": 1
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "coverageFraction": 1
+        }
+      ],
+      "accessNodeIds": [
+        "N3"
+      ],
+      "populationReferenceYear": null,
+      "totalAreaSqMetres": 1600
+    }
+  ],
+  "infrastructure": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "B1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ],
+              [
+                -66.41987583483206,
+                45.93407566592552
+              ],
+              [
+                -66.41961811293054,
+                45.93406984303427
+              ],
+              [
+                -66.41960976726902,
+                45.93424966919828
+              ],
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "B1",
+          "name": "Riverside house",
+          "type": "residential",
+          "material": null,
+          "capacity": null,
+          "capacityUnit": null,
+          "serviceArea": null,
+          "accessNodeIds": [
+            "N1"
+          ],
+          "gridCells": [
+            {
+              "row": 1,
+              "col": 1
+            }
+          ],
+          "operationalStatus": null
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "B2",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41909432204133,
+                45.9342380216012
+              ],
+              [
+                -66.41910266936542,
+                45.93405819550987
+              ],
+              [
+                -66.41884494770183,
+                45.93405237087669
+              ],
+              [
+                -66.41883659954645,
+                45.934232196931696
+              ],
+              [
+                -66.41909432204133,
+                45.9342380216012
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "B2",
+          "name": "Basin house",
+          "type": "residential",
+          "material": null,
+          "capacity": null,
+          "capacityUnit": null,
+          "serviceArea": null,
+          "accessNodeIds": [
+            "N5"
+          ],
+          "gridCells": [
+            {
+              "row": 1,
+              "col": 4
+            }
+          ],
+          "operationalStatus": null
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "S1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41859557502488,
+                45.93386671963735
+              ],
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ],
+              [
+                -66.41834620401049,
+                45.93368106788319
+              ],
+              [
+                -66.41833785435122,
+                45.933860893879235
+              ],
+              [
+                -66.41859557502488,
+                45.93386671963735
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "S1",
+          "name": "High Ground Shelter",
+          "type": "shelter",
+          "material": null,
+          "capacity": 50,
+          "capacityUnit": "people",
+          "serviceArea": null,
+          "accessNodeIds": [
+            "N4"
+          ],
+          "gridCells": [
+            {
+              "row": 3,
+              "col": 6
+            }
+          ],
+          "operationalStatus": null
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "H1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ],
+              [
+                -66.41861227260152,
+                45.93350706756572
+              ],
+              [
+                -66.4183545535904,
+                45.933501241880286
+              ],
+              [
+                -66.41834620401049,
+                45.93368106788319
+              ],
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "H1",
+          "name": "High Ground Hospital",
+          "type": "hospital",
+          "material": null,
+          "capacity": null,
+          "capacityUnit": "beds",
+          "serviceArea": null,
+          "accessNodeIds": [
+            "N6"
+          ],
+          "gridCells": [
+            {
+              "row": 4,
+              "col": 6
+            }
+          ],
+          "operationalStatus": null
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "F1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41937708385598,
+                45.933704367286474
+              ],
+              [
+                -66.41938543011086,
+                45.93352454113821
+              ],
+              [
+                -66.41912771086177,
+                45.93351871719469
+              ],
+              [
+                -66.41911936377564,
+                45.933698543306605
+              ],
+              [
+                -66.41937708385598,
+                45.933704367286474
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "F1",
+          "name": "Supply Depot",
+          "type": "food_distribution",
+          "material": null,
+          "capacity": null,
+          "capacityUnit": null,
+          "serviceArea": null,
+          "accessNodeIds": [
+            "N7"
+          ],
+          "gridCells": [
+            {
+              "row": 4,
+              "col": 3
+            }
+          ],
+          "operationalStatus": null
+        }
+      }
+    ]
+  },
+  "scenario": {
+    "waterSurfaceElevationMetres": 5,
+    "waterSurfaceVerticalDatum": "CGVD2013",
+    "floodDurationHours": null,
+    "evacuationTimeMinutes": 60,
+    "responseDurationHours": 24,
+    "evacuationVehicles": 2,
+    "capacityPerVehicle": 10,
+    "loadingTimeMinutes": 5,
+    "unloadingTimeMinutes": 5,
+    "rescueTeams": 1,
+    "medicalTeams": 1,
+    "ambulances": 1,
+    "foodSupplies": 100,
+    "waterLitres": 150,
+    "waterPerPersonPerDayLitres": 3,
+    "mealsPerPersonPerDay": 3,
+    "resourceLocations": [
+      {
+        "id": "D1",
+        "nodeId": "N7",
+        "evacuationVehicles": 2,
+        "rescueTeams": 1,
+        "medicalTeams": 1,
+        "ambulances": 1,
+        "foodSupplies": 100,
+        "waterLitres": 150
+      }
+    ],
+    "shelterCapacityOverrides": [
+      {
+        "facilityId": "S1",
+        "capacity": 40
+      }
+    ]
+  }
+}

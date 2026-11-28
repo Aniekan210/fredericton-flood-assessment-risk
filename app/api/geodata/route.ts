@@ -23,6 +23,23 @@ export async function POST(req: Request) {
     catch (error) {
         return NextResponse.json({ error: error instanceof Error ? error.message : 'Invalid input.' }, { status: 400 });
     }
+    if (req.headers.get('accept')?.includes('application/x-ndjson')) {
+        const encoder = new TextEncoder();
+        let cancelled = false;
+        const stream = new ReadableStream<Uint8Array>({
+            start(controller) {
+                const send = (event: unknown) => {
+                    if (!cancelled) controller.enqueue(encoder.encode(JSON.stringify(event) + '\n'));
+                };
+                void getGeographicalData(selection, cellSize, bufferMetres, message => send({ type: 'progress', message }))
+                    .then(result => send({ type: 'result', result }))
+                    .catch(error => { console.error('Geodata:', error); send({ type: 'error', message: error instanceof Error ? error.message : 'Geographical data retrieval failed.' }); })
+                    .finally(() => { if (!cancelled) controller.close(); });
+            },
+            cancel() { cancelled = true; },
+        });
+        return new Response(stream, { headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' } });
+    }
     try {
         return NextResponse.json(await getGeographicalData(selection, cellSize, bufferMetres), { headers: { 'Cache-Control': 'no-store' } });
     }

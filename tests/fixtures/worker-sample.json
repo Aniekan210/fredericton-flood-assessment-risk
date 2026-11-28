@@ -1,0 +1,1699 @@
+{
+  "metadata": {
+    "schemaVersion": "1.0",
+    "assessmentId": "4a564f72-5167-444f-97fc-0525b750bc2d",
+    "executionTimeMs": 3.693224999999998
+  },
+  "status": "PARTIAL",
+  "summary": {
+    "affectedAreaSqMetres": 2000,
+    "affectedAreaPercentage": 20.833333333333332,
+    "maximumFloodDepthMetres": 2,
+    "populationAtRisk": 90,
+    "affectedBuildings": 1,
+    "affectedCriticalFacilities": 0,
+    "blockedRoadSegments": 1
+  },
+  "floodAssessment": {
+    "affectedAreas": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "flood-0-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41986749000182,
+                  45.934255492125835
+                ],
+                [
+                  -66.41960976726902,
+                  45.93424966919828
+                ],
+                [
+                  -66.41960142152821,
+                  45.9344294953554
+                ],
+                [
+                  -66.41985914509232,
+                  45.93443531831928
+                ],
+                [
+                  -66.41986749000182,
+                  45.934255492125835
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 0,
+            "col": 1,
+            "depthMetres": 2,
+            "severity": "CRITICAL",
+            "insideSelectedRegion": false
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-0-2",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41960976726902,
+                  45.93424966919828
+                ],
+                [
+                  -66.41935204461552,
+                  45.93424384569006
+                ],
+                [
+                  -66.41934369804342,
+                  45.93442367181086
+                ],
+                [
+                  -66.41960142152821,
+                  45.9344294953554
+                ],
+                [
+                  -66.41960976726902,
+                  45.93424966919828
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 0,
+            "col": 2,
+            "depthMetres": 1,
+            "severity": "HIGH",
+            "insideSelectedRegion": false
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-1-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41987583483206,
+                  45.93407566592552
+                ],
+                [
+                  -66.41961811293054,
+                  45.93406984303427
+                ],
+                [
+                  -66.41960976726902,
+                  45.93424966919828
+                ],
+                [
+                  -66.41986749000182,
+                  45.934255492125835
+                ],
+                [
+                  -66.41987583483206,
+                  45.93407566592552
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 1,
+            "col": 1,
+            "depthMetres": 2,
+            "severity": "CRITICAL",
+            "insideSelectedRegion": true
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-1-2",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41961811293054,
+                  45.93406984303427
+                ],
+                [
+                  -66.41936039110833,
+                  45.93406401956239
+                ],
+                [
+                  -66.41935204461552,
+                  45.93424384569006
+                ],
+                [
+                  -66.41960976726902,
+                  45.93424966919828
+                ],
+                [
+                  -66.41961811293054,
+                  45.93406984303427
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 1,
+            "col": 2,
+            "depthMetres": 1,
+            "severity": "HIGH",
+            "insideSelectedRegion": true
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-2-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41988417958298,
+                  45.93389583971833
+                ],
+                [
+                  -66.41962645851274,
+                  45.93389001686342
+                ],
+                [
+                  -66.41961811293054,
+                  45.93406984303427
+                ],
+                [
+                  -66.41987583483206,
+                  45.93407566592552
+                ],
+                [
+                  -66.41988417958298,
+                  45.93389583971833
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 2,
+            "col": 1,
+            "depthMetres": 2,
+            "severity": "CRITICAL",
+            "insideSelectedRegion": true
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-3-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.4198925242546,
+                  45.93371601350428
+                ],
+                [
+                  -66.41963480401564,
+                  45.933710190685694
+                ],
+                [
+                  -66.41962645851274,
+                  45.93389001686342
+                ],
+                [
+                  -66.41988417958298,
+                  45.93389583971833
+                ],
+                [
+                  -66.4198925242546,
+                  45.93371601350428
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 3,
+            "col": 1,
+            "depthMetres": 1,
+            "severity": "HIGH",
+            "insideSelectedRegion": true
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "flood-4-1",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -66.41990086884695,
+                  45.93353618728338
+                ],
+                [
+                  -66.41964314943925,
+                  45.93353036450111
+                ],
+                [
+                  -66.41963480401564,
+                  45.933710190685694
+                ],
+                [
+                  -66.4198925242546,
+                  45.93371601350428
+                ],
+                [
+                  -66.41990086884695,
+                  45.93353618728338
+                ]
+              ]
+            ]
+          },
+          "properties": {
+            "row": 4,
+            "col": 1,
+            "depthMetres": 1,
+            "severity": "HIGH",
+            "insideSelectedRegion": true
+          }
+        }
+      ]
+    },
+    "floodedCells": [
+      {
+        "row": 0,
+        "col": 1,
+        "depthMetres": 2,
+        "severity": "CRITICAL",
+        "insideSelectedRegion": false
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "depthMetres": 1,
+        "severity": "HIGH",
+        "insideSelectedRegion": false
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "depthMetres": 2,
+        "severity": "CRITICAL",
+        "insideSelectedRegion": true
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "depthMetres": 1,
+        "severity": "HIGH",
+        "insideSelectedRegion": true
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "depthMetres": 2,
+        "severity": "CRITICAL",
+        "insideSelectedRegion": true
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "depthMetres": 1,
+        "severity": "HIGH",
+        "insideSelectedRegion": true
+      },
+      {
+        "row": 4,
+        "col": 1,
+        "depthMetres": 1,
+        "severity": "HIGH",
+        "insideSelectedRegion": true
+      }
+    ],
+    "floodDepthGrid": [
+      [
+        3,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "floodSeverityGrid": [
+      [
+        "CRITICAL",
+        "CRITICAL",
+        "HIGH",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE"
+      ],
+      [
+        "CRITICAL",
+        "CRITICAL",
+        "HIGH",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE"
+      ],
+      [
+        "CRITICAL",
+        "CRITICAL",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE"
+      ],
+      [
+        "CRITICAL",
+        "HIGH",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE"
+      ],
+      [
+        "CRITICAL",
+        "HIGH",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE"
+      ],
+      [
+        "CRITICAL",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE",
+        "NONE"
+      ]
+    ],
+    "gridMetadata": {
+      "rows": 6,
+      "columns": 8,
+      "cellSize": 20,
+      "origin": {
+        "x": 700000,
+        "y": 5090000
+      },
+      "crs": "EPSG:32619",
+      "verticalDatum": "CGVD2013",
+      "noDataValue": null
+    },
+    "affectedCommunities": [
+      {
+        "id": "C1",
+        "name": "Riverside",
+        "population": 120,
+        "populationAtRisk": 90,
+        "affectedAreaSqMetres": 1200,
+        "affectedAreaPercentage": 75,
+        "maximumFloodDepthMetres": 2,
+        "severity": "CRITICAL",
+        "vulnerability": {
+          "elderlyPopulation": null,
+          "childPopulation": null,
+          "limitedMobilityPopulation": null
+        },
+        "unknownAreaSqMetres": 0,
+        "accessNodeIds": [
+          "N1"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ],
+              [
+                -66.41988417958298,
+                45.93389583971833
+              ],
+              [
+                -66.41936873752181,
+                45.933884193427865
+              ],
+              [
+                -66.41935204461552,
+                45.93424384569006
+              ],
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "infrastructureAssessment": {
+    "buildings": [
+      {
+        "id": "B1",
+        "name": "Riverside house",
+        "type": "residential",
+        "material": null,
+        "status": "DIRECTLY_AFFECTED",
+        "reason": "Building intersects flooded terrain",
+        "capacity": null,
+        "capacityUnit": null,
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 2,
+        "severity": "CRITICAL",
+        "critical": false,
+        "accessNodeIds": [
+          "N1"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ],
+              [
+                -66.41987583483206,
+                45.93407566592552
+              ],
+              [
+                -66.41961811293054,
+                45.93406984303427
+              ],
+              [
+                -66.41960976726902,
+                45.93424966919828
+              ],
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "B2",
+        "name": "Basin house",
+        "type": "residential",
+        "material": null,
+        "status": "AVAILABLE",
+        "reason": "No direct flood exposure detected",
+        "capacity": null,
+        "capacityUnit": null,
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 0,
+        "severity": "NONE",
+        "critical": false,
+        "accessNodeIds": [
+          "N5"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41909432204133,
+                45.9342380216012
+              ],
+              [
+                -66.41910266936542,
+                45.93405819550987
+              ],
+              [
+                -66.41884494770183,
+                45.93405237087669
+              ],
+              [
+                -66.41883659954645,
+                45.934232196931696
+              ],
+              [
+                -66.41909432204133,
+                45.9342380216012
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "S1",
+        "name": "High Ground Shelter",
+        "type": "shelter",
+        "material": null,
+        "status": "AVAILABLE",
+        "reason": "No direct flood exposure detected",
+        "capacity": 40,
+        "capacityUnit": "people",
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 0,
+        "severity": "NONE",
+        "critical": true,
+        "accessNodeIds": [
+          "N4"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41859557502488,
+                45.93386671963735
+              ],
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ],
+              [
+                -66.41834620401049,
+                45.93368106788319
+              ],
+              [
+                -66.41833785435122,
+                45.933860893879235
+              ],
+              [
+                -66.41859557502488,
+                45.93386671963735
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "H1",
+        "name": "High Ground Hospital",
+        "type": "hospital",
+        "material": null,
+        "status": "AVAILABLE",
+        "reason": "No direct flood exposure detected",
+        "capacity": null,
+        "capacityUnit": "beds",
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 0,
+        "severity": "NONE",
+        "critical": true,
+        "accessNodeIds": [
+          "N6"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ],
+              [
+                -66.41861227260152,
+                45.93350706756572
+              ],
+              [
+                -66.4183545535904,
+                45.933501241880286
+              ],
+              [
+                -66.41834620401049,
+                45.93368106788319
+              ],
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "F1",
+        "name": "Supply Depot",
+        "type": "food_distribution",
+        "material": null,
+        "status": "AVAILABLE",
+        "reason": "No direct flood exposure detected",
+        "capacity": null,
+        "capacityUnit": null,
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 0,
+        "severity": "NONE",
+        "critical": true,
+        "accessNodeIds": [
+          "N7"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41937708385598,
+                45.933704367286474
+              ],
+              [
+                -66.41938543011086,
+                45.93352454113821
+              ],
+              [
+                -66.41912771086177,
+                45.93351871719469
+              ],
+              [
+                -66.41911936377564,
+                45.933698543306605
+              ],
+              [
+                -66.41937708385598,
+                45.933704367286474
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      }
+    ],
+    "roads": [
+      {
+        "id": "R1",
+        "osmWayId": null,
+        "startNodeId": "N1",
+        "endNodeId": "N2",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41974280125835,
+              45.93416266764441
+            ],
+            [
+              -66.41922735678266,
+              45.93415102066431
+            ]
+          ]
+        },
+        "lengthMetres": 40,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 1,
+            "col": 1
+          },
+          {
+            "row": 1,
+            "col": 2
+          },
+          {
+            "row": 1,
+            "col": 3
+          }
+        ],
+        "status": "DIRECTLY_AFFECTED",
+        "reason": "Road intersects flooded terrain",
+        "maximumFloodDepthMetres": 2,
+        "passable": false,
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "R2",
+        "osmWayId": null,
+        "startNodeId": "N2",
+        "endNodeId": "N3",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41922735678266,
+              45.93415102066431
+            ],
+            [
+              -66.41924405044091,
+              45.93379136843159
+            ]
+          ]
+        },
+        "lengthMetres": 40,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 1,
+            "col": 3
+          },
+          {
+            "row": 2,
+            "col": 3
+          },
+          {
+            "row": 3,
+            "col": 3
+          }
+        ],
+        "status": "AVAILABLE",
+        "reason": "No flood exposure detected",
+        "maximumFloodDepthMetres": 0,
+        "passable": true,
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "R3",
+        "osmWayId": null,
+        "startNodeId": "N3",
+        "endNodeId": "N4",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41924405044091,
+              45.93379136843159
+            ],
+            [
+              -66.41847088930987,
+              45.93377389382463
+            ]
+          ]
+        },
+        "lengthMetres": 60,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 3,
+            "col": 3
+          },
+          {
+            "row": 3,
+            "col": 4
+          },
+          {
+            "row": 3,
+            "col": 5
+          },
+          {
+            "row": 3,
+            "col": 6
+          }
+        ],
+        "status": "AVAILABLE",
+        "reason": "No flood exposure detected",
+        "maximumFloodDepthMetres": 0,
+        "passable": true,
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "R4",
+        "osmWayId": null,
+        "startNodeId": "N2",
+        "endNodeId": "N5",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41922735678266,
+              45.93415102066431
+            ],
+            [
+              -66.41896963466375,
+              45.9341451963033
+            ]
+          ]
+        },
+        "lengthMetres": 20,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 1,
+            "col": 3
+          },
+          {
+            "row": 1,
+            "col": 4
+          }
+        ],
+        "status": "AVAILABLE",
+        "reason": "No flood exposure detected",
+        "maximumFloodDepthMetres": 0,
+        "passable": true,
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "R5",
+        "osmWayId": null,
+        "startNodeId": "N4",
+        "endNodeId": "N6",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41847088930987,
+              45.93377389382463
+            ],
+            [
+              -66.41847923851383,
+              45.93359406780698
+            ]
+          ]
+        },
+        "lengthMetres": 20,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 3,
+            "col": 6
+          },
+          {
+            "row": 4,
+            "col": 6
+          }
+        ],
+        "status": "AVAILABLE",
+        "reason": "No flood exposure detected",
+        "maximumFloodDepthMetres": 0,
+        "passable": true,
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "R6",
+        "osmWayId": null,
+        "startNodeId": "N3",
+        "endNodeId": "N7",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41924405044091,
+              45.93379136843159
+            ],
+            [
+              -66.41925239715107,
+              45.93361154230493
+            ]
+          ]
+        },
+        "lengthMetres": 20,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 3,
+            "col": 3
+          },
+          {
+            "row": 4,
+            "col": 3
+          }
+        ],
+        "status": "AVAILABLE",
+        "reason": "No flood exposure detected",
+        "maximumFloodDepthMetres": 0,
+        "passable": true,
+        "insideSelectedRegion": true
+      }
+    ],
+    "affectedBuildings": [
+      {
+        "id": "B1",
+        "name": "Riverside house",
+        "type": "residential",
+        "material": null,
+        "status": "DIRECTLY_AFFECTED",
+        "reason": "Building intersects flooded terrain",
+        "capacity": null,
+        "capacityUnit": null,
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 2,
+        "severity": "CRITICAL",
+        "critical": false,
+        "accessNodeIds": [
+          "N1"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ],
+              [
+                -66.41987583483206,
+                45.93407566592552
+              ],
+              [
+                -66.41961811293054,
+                45.93406984303427
+              ],
+              [
+                -66.41960976726902,
+                45.93424966919828
+              ],
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      }
+    ],
+    "affectedFacilities": [],
+    "blockedRoads": [
+      {
+        "id": "R1",
+        "osmWayId": null,
+        "startNodeId": "N1",
+        "endNodeId": "N2",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -66.41974280125835,
+              45.93416266764441
+            ],
+            [
+              -66.41922735678266,
+              45.93415102066431
+            ]
+          ]
+        },
+        "lengthMetres": 40,
+        "speedLimitKmh": 30,
+        "roadType": "residential",
+        "oneWay": false,
+        "isBridge": false,
+        "isTunnel": false,
+        "deckElevationMetres": null,
+        "gridCells": [
+          {
+            "row": 1,
+            "col": 1
+          },
+          {
+            "row": 1,
+            "col": 2
+          },
+          {
+            "row": 1,
+            "col": 3
+          }
+        ],
+        "status": "DIRECTLY_AFFECTED",
+        "reason": "Road intersects flooded terrain",
+        "maximumFloodDepthMetres": 2,
+        "passable": false,
+        "insideSelectedRegion": true
+      }
+    ],
+    "indirectlyAffectedInfrastructure": [],
+    "uncertainInfrastructure": [],
+    "availableFacilities": [
+      {
+        "id": "S1",
+        "name": "High Ground Shelter",
+        "type": "shelter",
+        "material": null,
+        "status": "AVAILABLE",
+        "reason": "No direct flood exposure detected",
+        "capacity": 40,
+        "capacityUnit": "people",
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 0,
+        "severity": "NONE",
+        "critical": true,
+        "accessNodeIds": [
+          "N4"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41859557502488,
+                45.93386671963735
+              ],
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ],
+              [
+                -66.41834620401049,
+                45.93368106788319
+              ],
+              [
+                -66.41833785435122,
+                45.933860893879235
+              ],
+              [
+                -66.41859557502488,
+                45.93386671963735
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "H1",
+        "name": "High Ground Hospital",
+        "type": "hospital",
+        "material": null,
+        "status": "AVAILABLE",
+        "reason": "No direct flood exposure detected",
+        "capacity": null,
+        "capacityUnit": "beds",
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 0,
+        "severity": "NONE",
+        "critical": true,
+        "accessNodeIds": [
+          "N6"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ],
+              [
+                -66.41861227260152,
+                45.93350706756572
+              ],
+              [
+                -66.4183545535904,
+                45.933501241880286
+              ],
+              [
+                -66.41834620401049,
+                45.93368106788319
+              ],
+              [
+                -66.41860392385287,
+                45.933686893604964
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      },
+      {
+        "id": "F1",
+        "name": "Supply Depot",
+        "type": "food_distribution",
+        "material": null,
+        "status": "AVAILABLE",
+        "reason": "No direct flood exposure detected",
+        "capacity": null,
+        "capacityUnit": null,
+        "operationalStatus": null,
+        "maximumFloodDepthMetres": 0,
+        "severity": "NONE",
+        "critical": true,
+        "accessNodeIds": [
+          "N7"
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41937708385598,
+                45.933704367286474
+              ],
+              [
+                -66.41938543011086,
+                45.93352454113821
+              ],
+              [
+                -66.41912771086177,
+                45.93351871719469
+              ],
+              [
+                -66.41911936377564,
+                45.933698543306605
+              ],
+              [
+                -66.41937708385598,
+                45.933704367286474
+              ]
+            ]
+          ]
+        },
+        "insideSelectedRegion": true
+      }
+    ],
+    "warnings": []
+  },
+  "emergencyResponse": {
+    "id": "HIGHEST_RISK_FIRST",
+    "name": "Highest risk first",
+    "evacuation": [
+      {
+        "id": "evac:C1",
+        "communityId": "C1",
+        "destinationId": null,
+        "routeId": null,
+        "routeGeometry": null,
+        "peopleRequiringEvacuation": 90,
+        "peopleToEvacuate": 0,
+        "peopleRemaining": 90,
+        "vehiclesAllocated": 0,
+        "estimatedTimeMinutes": null,
+        "priority": "CRITICAL",
+        "status": "INFEASIBLE",
+        "reason": "No mapped feasible vehicle, shelter and route combination"
+      }
+    ],
+    "rescue": [
+      {
+        "id": "rescue:C1",
+        "communityId": "C1",
+        "deploymentLocationId": null,
+        "targetGeometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ],
+              [
+                -66.41988417958298,
+                45.93389583971833
+              ],
+              [
+                -66.41936873752181,
+                45.933884193427865
+              ],
+              [
+                -66.41935204461552,
+                45.93424384569006
+              ],
+              [
+                -66.41986749000182,
+                45.934255492125835
+              ]
+            ]
+          ]
+        },
+        "routeId": null,
+        "routeGeometry": null,
+        "peopleAtRisk": 90,
+        "rescueTeamsAllocated": 0,
+        "requiredCapability": "Specialist water/air access assessment",
+        "priority": "CRITICAL",
+        "status": "INFEASIBLE",
+        "reason": "No reachable ground deployment; specialist capability not confirmed"
+      }
+    ],
+    "medical": [
+      {
+        "id": "medical:C1",
+        "communityId": "C1",
+        "hospitalId": null,
+        "routeId": null,
+        "routeGeometry": null,
+        "medicalTeamsAllocated": 0,
+        "ambulancesAllocated": 0,
+        "priority": "CRITICAL",
+        "status": "INFEASIBLE",
+        "reason": "Potential medical support only; injury counts and hospital acceptance unverified"
+      }
+    ],
+    "supplies": [
+      {
+        "id": "supplies:C1",
+        "communityId": "C1",
+        "distributionFacilityId": null,
+        "deploymentLocationId": null,
+        "routeId": null,
+        "routeGeometry": null,
+        "foodRequiredMeals": 270,
+        "foodAllocatedMeals": 0,
+        "waterRequiredLitres": 270,
+        "waterAllocatedLitres": 0,
+        "unmetFoodMeals": 270,
+        "unmetWaterLitres": 270,
+        "priority": "CRITICAL",
+        "status": "INFEASIBLE",
+        "reason": "Stock reservation only; delivery transport and shelter supplies not verified"
+      }
+    ],
+    "resourceUtilization": {
+      "evacuationVehicles": {
+        "available": 2,
+        "allocated": 0,
+        "remaining": 2
+      },
+      "rescueTeams": {
+        "available": 1,
+        "allocated": 0,
+        "remaining": 1
+      },
+      "medicalTeams": {
+        "available": 1,
+        "allocated": 0,
+        "remaining": 1
+      },
+      "ambulances": {
+        "available": 1,
+        "allocated": 0,
+        "remaining": 1
+      },
+      "foodSupplies": {
+        "available": 100,
+        "allocated": 0,
+        "remaining": 100
+      },
+      "waterLitres": {
+        "available": 150,
+        "allocated": 0,
+        "remaining": 150
+      }
+    },
+    "unmetNeeds": {
+      "peopleRemaining": 90,
+      "foodMeals": 270,
+      "waterLitres": 270
+    },
+    "summary": {
+      "peopleEvacuated": 0,
+      "peopleRemaining": 90,
+      "foodMeals": 270,
+      "waterLitres": 270
+    },
+    "alternatives": [
+      {
+        "id": "MAXIMUM_COVERAGE",
+        "name": "Coverage-first heuristic",
+        "evacuation": [
+          {
+            "id": "evac:C1",
+            "communityId": "C1",
+            "destinationId": null,
+            "routeId": null,
+            "routeGeometry": null,
+            "peopleRequiringEvacuation": 90,
+            "peopleToEvacuate": 0,
+            "peopleRemaining": 90,
+            "vehiclesAllocated": 0,
+            "estimatedTimeMinutes": null,
+            "priority": "CRITICAL",
+            "status": "INFEASIBLE",
+            "reason": "No mapped feasible vehicle, shelter and route combination"
+          }
+        ],
+        "rescue": [
+          {
+            "id": "rescue:C1",
+            "communityId": "C1",
+            "deploymentLocationId": null,
+            "targetGeometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -66.41986749000182,
+                    45.934255492125835
+                  ],
+                  [
+                    -66.41988417958298,
+                    45.93389583971833
+                  ],
+                  [
+                    -66.41936873752181,
+                    45.933884193427865
+                  ],
+                  [
+                    -66.41935204461552,
+                    45.93424384569006
+                  ],
+                  [
+                    -66.41986749000182,
+                    45.934255492125835
+                  ]
+                ]
+              ]
+            },
+            "routeId": null,
+            "routeGeometry": null,
+            "peopleAtRisk": 90,
+            "rescueTeamsAllocated": 0,
+            "requiredCapability": "Specialist water/air access assessment",
+            "priority": "CRITICAL",
+            "status": "INFEASIBLE",
+            "reason": "No reachable ground deployment; specialist capability not confirmed"
+          }
+        ],
+        "medical": [
+          {
+            "id": "medical:C1",
+            "communityId": "C1",
+            "hospitalId": null,
+            "routeId": null,
+            "routeGeometry": null,
+            "medicalTeamsAllocated": 0,
+            "ambulancesAllocated": 0,
+            "priority": "CRITICAL",
+            "status": "INFEASIBLE",
+            "reason": "Potential medical support only; injury counts and hospital acceptance unverified"
+          }
+        ],
+        "supplies": [
+          {
+            "id": "supplies:C1",
+            "communityId": "C1",
+            "distributionFacilityId": null,
+            "deploymentLocationId": null,
+            "routeId": null,
+            "routeGeometry": null,
+            "foodRequiredMeals": 270,
+            "foodAllocatedMeals": 0,
+            "waterRequiredLitres": 270,
+            "waterAllocatedLitres": 0,
+            "unmetFoodMeals": 270,
+            "unmetWaterLitres": 270,
+            "priority": "CRITICAL",
+            "status": "INFEASIBLE",
+            "reason": "Stock reservation only; delivery transport and shelter supplies not verified"
+          }
+        ],
+        "resourceUtilization": {
+          "evacuationVehicles": {
+            "available": 2,
+            "allocated": 0,
+            "remaining": 2
+          },
+          "rescueTeams": {
+            "available": 1,
+            "allocated": 0,
+            "remaining": 1
+          },
+          "medicalTeams": {
+            "available": 1,
+            "allocated": 0,
+            "remaining": 1
+          },
+          "ambulances": {
+            "available": 1,
+            "allocated": 0,
+            "remaining": 1
+          },
+          "foodSupplies": {
+            "available": 100,
+            "allocated": 0,
+            "remaining": 100
+          },
+          "waterLitres": {
+            "available": 150,
+            "allocated": 0,
+            "remaining": 150
+          }
+        },
+        "unmetNeeds": {
+          "peopleRemaining": 90,
+          "foodMeals": 270,
+          "waterLitres": 270
+        },
+        "summary": {
+          "peopleEvacuated": 0,
+          "peopleRemaining": 90,
+          "foodMeals": 270,
+          "waterLitres": 270
+        }
+      },
+      {
+        "id": "HIGHEST_RISK_FIRST",
+        "name": "Highest risk first",
+        "evacuation": [
+          {
+            "id": "evac:C1",
+            "communityId": "C1",
+            "destinationId": null,
+            "routeId": null,
+            "routeGeometry": null,
+            "peopleRequiringEvacuation": 90,
+            "peopleToEvacuate": 0,
+            "peopleRemaining": 90,
+            "vehiclesAllocated": 0,
+            "estimatedTimeMinutes": null,
+            "priority": "CRITICAL",
+            "status": "INFEASIBLE",
+            "reason": "No mapped feasible vehicle, shelter and route combination"
+          }
+        ],
+        "rescue": [
+          {
+            "id": "rescue:C1",
+            "communityId": "C1",
+            "deploymentLocationId": null,
+            "targetGeometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -66.41986749000182,
+                    45.934255492125835
+                  ],
+                  [
+                    -66.41988417958298,
+                    45.93389583971833
+                  ],
+                  [
+                    -66.41936873752181,
+                    45.933884193427865
+                  ],
+                  [
+                    -66.41935204461552,
+                    45.93424384569006
+                  ],
+                  [
+                    -66.41986749000182,
+                    45.934255492125835
+                  ]
+                ]
+              ]
+            },
+            "routeId": null,
+            "routeGeometry": null,
+            "peopleAtRisk": 90,
+            "rescueTeamsAllocated": 0,
+            "requiredCapability": "Specialist water/air access assessment",
+            "priority": "CRITICAL",
+            "status": "INFEASIBLE",
+            "reason": "No reachable ground deployment; specialist capability not confirmed"
+          }
+        ],
+        "medical": [
+          {
+            "id": "medical:C1",
+            "communityId": "C1",
+            "hospitalId": null,
+            "routeId": null,
+            "routeGeometry": null,
+            "medicalTeamsAllocated": 0,
+            "ambulancesAllocated": 0,
+            "priority": "CRITICAL",
+            "status": "INFEASIBLE",
+            "reason": "Potential medical support only; injury counts and hospital acceptance unverified"
+          }
+        ],
+        "supplies": [
+          {
+            "id": "supplies:C1",
+            "communityId": "C1",
+            "distributionFacilityId": null,
+            "deploymentLocationId": null,
+            "routeId": null,
+            "routeGeometry": null,
+            "foodRequiredMeals": 270,
+            "foodAllocatedMeals": 0,
+            "waterRequiredLitres": 270,
+            "waterAllocatedLitres": 0,
+            "unmetFoodMeals": 270,
+            "unmetWaterLitres": 270,
+            "priority": "CRITICAL",
+            "status": "INFEASIBLE",
+            "reason": "Stock reservation only; delivery transport and shelter supplies not verified"
+          }
+        ],
+        "resourceUtilization": {
+          "evacuationVehicles": {
+            "available": 2,
+            "allocated": 0,
+            "remaining": 2
+          },
+          "rescueTeams": {
+            "available": 1,
+            "allocated": 0,
+            "remaining": 1
+          },
+          "medicalTeams": {
+            "available": 1,
+            "allocated": 0,
+            "remaining": 1
+          },
+          "ambulances": {
+            "available": 1,
+            "allocated": 0,
+            "remaining": 1
+          },
+          "foodSupplies": {
+            "available": 100,
+            "allocated": 0,
+            "remaining": 100
+          },
+          "waterLitres": {
+            "available": 150,
+            "allocated": 0,
+            "remaining": 150
+          }
+        },
+        "unmetNeeds": {
+          "peopleRemaining": 90,
+          "foodMeals": 270,
+          "waterLitres": 270
+        },
+        "summary": {
+          "peopleEvacuated": 0,
+          "peopleRemaining": 90,
+          "foodMeals": 270,
+          "waterLitres": 270
+        }
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "PROCESSING_BOUNDARY_REACHED",
+      "message": "Consider increasing the processing buffer.",
+      "severity": "WARNING",
+      "module": "flood",
+      "featureIds": []
+    }
+  ],
+  "assumptions": [
+    "Uniform water surface elevation",
+    "Four-neighbour flood connectivity",
+    "Static terrain-based inundation model",
+    "Existing river cells excluded from affected land area",
+    "Prototype severity thresholds",
+    "Uniform population distribution",
+    "Any positive depth closes ordinary roads",
+    "Exposure does not establish structural damage",
+    "Uncertain roads excluded from routing",
+    "Unknown road speeds estimated at 30 km/h",
+    "One trip per evacuation vehicle",
+    "Unmapped resources cannot be reliably deployed",
+    "Operational verification required",
+    "Independent alternative resource allocations",
+    "Supplies are reservations, not confirmed deliveries"
+  ],
+  "errors": []
+}

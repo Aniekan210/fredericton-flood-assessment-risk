@@ -33,7 +33,7 @@ export const geography = {
             'https://overpass-api.de/api/interpreter',
         ],
         userAgent: 'FrederictonFloodAssessment/1.0 (UNB student flood-risk prototype)',
-        timeoutMs: 65000,
+        timeoutMs: 25000,
         cooldownMs: 30000,
     },
     population: {

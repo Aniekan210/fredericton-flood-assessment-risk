@@ -11,6 +11,8 @@ const number = (value: number | null | undefined) => value == null ? 'unknown' :
 export function presentResponse(plan: ResponsePlan, input: AssessmentInput): { sections: ResponseSection[]; features: FeatureCollection } {
   const communities = new Map(input.communities.map(c => [c.id, c]));
   const facilities = new Map(input.infrastructure.features.map(f => [f.properties.id, f]));
+  const resources = new Map((input.scenario.resourceLocations ?? []).map(location => [location.id, location]));
+  const roadNodes = new Map((input.roads.nodes ?? []).map(node => [node.id, node]));
   const registry = new Map<string, MapReference>();
   const counts: Record<string, number> = {};
   function register(id: string, prefix: string, geometry: Geometry | null | undefined, name: string): MapReference | null {
@@ -31,6 +33,12 @@ export function presentResponse(plan: ResponsePlan, input: AssessmentInput): { s
     const f = facilities.get(id);
     return f ? register(`facility:${id}`, prefix, f.geometry, f.properties.name ?? fallback) : null;
   }
+  function deployment(id: string | null | undefined) {
+    if (!id) return null;
+    const resource = resources.get(id);
+    const node = resource ? roadNodes.get(resource.nodeId) : undefined;
+    return node ? register(`deployment:${id}`, 'D', { type: 'Point', coordinates: [node.longitude, node.latitude] }, 'Resource starting point') : null;
+  }
   function route(a: ResponseAction) {
     return a.routeId ? register(`route:${a.routeId}`, 'R', a.routeGeometry, 'Response route') : null;
   }
@@ -42,7 +50,7 @@ export function presentResponse(plan: ResponsePlan, input: AssessmentInput): { s
       return { action: a, title: label(c, a.communityId), text: `People to evacuate: ${number(a.peopleToEvacuate)}. ${s ? `Destination: ${label(s, '')}.` : 'No destination established.'} ${r ? `Route: ${r.label}.` : 'No route established.'}`, details: [`${number(a.peopleRequiringEvacuation)} require evacuation`, `${number(a.peopleRemaining)} remaining`, `${number(a.vehiclesAllocated)} vehicles`, `${number(a.estimatedTimeMinutes)} min travel/operation estimate`], references: refs(c,s,r) };
     }) },
     { id: 'rescue', title: 'Rescue preparedness', actions: plan.rescue.map(a => {
-      const c = community(a.communityId), d = facility(a.deploymentLocationId, 'D', 'Deployment location'), r = route(a);
+      const c = community(a.communityId), d = deployment(a.deploymentLocationId), r = route(a);
       const z = a.targetGeometry ? register(`target:${a.id}`, 'Z', a.targetGeometry, 'Rescue target') : null;
       return { action: a, title: label(c, a.communityId), text: `Rescue teams allocated: ${number(a.rescueTeamsAllocated)}. ${z ? `Target: ${z.label}.` : ''} ${d ? `Deployment: ${label(d, '')}.` : 'No specific deployment site established.'} ${r ? `Route: ${r.label}.` : ''}`, details: [`${number(a.peopleAtRisk)} people at risk`, a.requiredCapability ?? 'Required capability unknown'], references: refs(c,z,d,r) };
     }) },
@@ -51,15 +59,15 @@ export function presentResponse(plan: ResponsePlan, input: AssessmentInput): { s
       return { action: a, title: label(c, a.communityId), text: `${number(a.medicalTeamsAllocated)} medical teams and ${number(a.ambulancesAllocated)} ambulances allocated. ${h ? `Healthcare facility: ${label(h, '')}.` : 'No healthcare facility established.'} ${r ? `Route: ${r.label}.` : ''}`, details: [], references: refs(c,h,r) };
     }) },
     { id: 'supplies', title: 'Essential supplies', actions: plan.supplies.map(a => {
-      const c = community(a.communityId), d = facility(a.distributionFacilityId, 'D', 'Distribution facility'), r = route(a);
-      return { action: a, title: label(c, a.communityId), text: `${number(a.foodAllocatedMeals)} meals and ${number(a.waterAllocatedLitres)} L of water allocated. ${d ? `Distribution site: ${label(d, '')}.` : 'No distribution site established.'} ${r ? `Route: ${r.label}.` : ''}`, details: [`${number(a.foodRequiredMeals)} meals required`, `${number(a.waterRequiredLitres)} L required`, `${number(a.unmetFoodMeals)} meals unmet`, `${number(a.unmetWaterLitres)} L unmet`], references: refs(c,d,r) };
+      const c = community(a.communityId), d = facility(a.distributionFacilityId, 'F', 'Distribution facility'), r = route(a), start = deployment(a.deploymentLocationId);
+      return { action: a, title: label(c, a.communityId), text: `${number(a.foodAllocatedMeals)} meals and ${number(a.waterAllocatedLitres)} L of water reserved (delivery not confirmed). ${d ? `Distribution site: ${label(d, '')}.` : 'No distribution site established.'} ${r ? `Route: ${r.label}.` : ''}`, details: [`${number(a.foodRequiredMeals)} meals required`, `${number(a.waterRequiredLitres)} L required`, `${number(a.unmetFoodMeals)} meals unmet`, `${number(a.unmetWaterLitres)} L unmet`], references: refs(c,d,r,start) };
     }) },
   ];
   const features: Feature<Geometry>[] = [...registry.values()].map(ref => ({ type: 'Feature', id: ref.id, geometry: ref.geometry, properties: { label: ref.label, name: ref.name, role: ref.id.split(':')[0] } }));
   return { sections, features: { type: 'FeatureCollection', features } };
 }
 
-// The worker's nested impact records are not finalized. Accept IDs, or records/GeoJSON features carrying the original ID.
+// Accept worker records by original feature ID, while retaining compatibility with preview records.
 export function impactIds(records: unknown[]): Set<string> {
   const ids = new Set<string>();
   for (const value of records) {

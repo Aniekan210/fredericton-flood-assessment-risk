@@ -1,5 +1,5 @@
 import type { Feature, FeatureCollection, Geometry, Polygon } from 'geojson';
-import type { AssessmentInput, AssessmentOutput, ResponsePlan, ResponseAction, AlternativePlan } from '../../types/assessment';
+import type { AssessmentInput, AssessmentOutput, ResponsePlan, ResponseAction, AlternativePlan, FloodSeverity } from '../../types/assessment';
 import type { GridCell } from '../../types/terrain';
 
 type CoordinateTransform = (x: number, y: number) => [number, number];
@@ -34,7 +34,7 @@ export function createPreviewOutput(input: AssessmentInput, unproject: Coordinat
         const x = terrain.origin.x + col * terrain.cellSize, y = terrain.origin.y - row * terrain.cellSize;
         const s = terrain.cellSize;
         const ring = [[x,y],[x,y-s],[x+s,y-s],[x+s,y],[x,y]].map(([a,b]) => unproject(a,b));
-        features.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { depthMetres: depth, preview: true } });
+        features.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { row, col, depthMetres: depth, severity: depth >= 1 ? 'HIGH' : 'MODERATE', insideSelectedRegion: true, preview: true } });
       }
     }
   }
@@ -59,7 +59,7 @@ export function createPreviewOutput(input: AssessmentInput, unproject: Coordinat
     const hospital = input.infrastructure.features.find(f => f.properties.type === 'hospital');
     const distribution = input.infrastructure.features.find(f => f.properties.type === 'food_distribution');
     const road = input.roads.segments.find(r => !exposed(r.gridCells) && r.gridCells.some(g => selected(g.row,g.col)));
-    const routeGeometry: Geometry | null = road ? { type: 'LineString', coordinates: road.geometry } : null;
+    const routeGeometry: Geometry | null = road ? road.geometry : null;
     const base: Omit<ResponseAction, 'id'> = { communityId: community.id, routeId: null, routeGeometry: null, priority: 'HIGH', status: 'CONDITIONAL', reason: 'Illustrative action only; the assessment engine has not run.' };
     const demand = community.population == null ? null : Math.min(community.population, 120);
     const vehicles = Math.min(scenario.evacuationVehicles, 2);
@@ -79,7 +79,7 @@ export function createPreviewOutput(input: AssessmentInput, unproject: Coordinat
   ];
   const selectedCount = region.selectedCellMask.reduce((count, row) => count + row.filter(Boolean).length, 0);
   const floodDepthGrid = terrain.elevations.map((row, r) => row.map((height, c) => height == null ? null : flooded.get(key({row:r,col:c})) ?? 0));
-  const floodSeverityGrid = floodDepthGrid.map(row => row.map(depth => depth == null ? 'UNKNOWN' : depth === 0 ? 'NONE' : depth >= 1 ? 'HIGH' : 'MODERATE'));
+  const floodSeverityGrid: FloodSeverity[][] = floodDepthGrid.map(row => row.map(depth => depth == null ? 'UNKNOWN' : depth === 0 ? 'NONE' : depth >= 1 ? 'HIGH' : 'MODERATE'));
   const { elevations: _elevations, ...gridMetadata } = terrain;
   const depthValues = [...flooded.values()];
   return {

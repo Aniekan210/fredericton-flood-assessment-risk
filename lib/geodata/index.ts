@@ -6,10 +6,22 @@ import { buildRoadNetwork, RoadAccessIndex } from './roads';
 import { buildInfrastructure, buildRivers } from './infrastructure';
 import { getPopulationData, buildCommunities } from './population';
 import { geographicBounds, projectedBounds } from './coordinates';
-export async function getGeographicalData(selection: RegionSelection, cellSize: number, bufferMetres: number): Promise<GeodataResponse> {
+export async function getGeographicalData(selection: RegionSelection, cellSize: number, bufferMetres: number, progress: (message: string) => void = () => {}): Promise<GeodataResponse> {
     const bounds = geographicBounds(projectedBounds(selection.selectedBounds, cellSize, bufferMetres));
     // All providers use the same snapped processing envelope, independent of scenario values.
-    const [terrainResult, osmResult, populationResult] = await Promise.all([getTerrainData(selection, cellSize, bufferMetres), getOsmData(bounds), getPopulationData(bounds)]);
+    const complete = new Set<string>();
+    function track<T>(name: string, task: Promise<T>): Promise<T> {
+        return task.then(value => { complete.add(name); progress(`Received ${[...complete].join(', ')} (${complete.size}/3 datasets)`); return value; });
+    }
+    progress('Requesting terrain, OpenStreetMap and census data…');
+    const [terrainResult, osmResult, populationResult] = await Promise.all([
+        track('terrain', getTerrainData(selection, cellSize, bufferMetres)),
+        track('OpenStreetMap', getOsmData(bounds)),
+        track('census', getPopulationData(bounds)),
+    ]);
+    progress('Building road network and mapping features to terrain cells…');
+    // Yield so the progress event can reach the browser before CPU-heavy processing.
+    await new Promise<void>(resolve => setTimeout(resolve, 0));
     const { region, terrain, metadata } = terrainResult;
     const raw = normalizeOsm(osmResult.value.raw), features = osmFeatures(raw);
     const roads = buildRoadNetwork(raw, terrain), access = new RoadAccessIndex(roads.nodes);
@@ -25,6 +37,7 @@ export async function getGeographicalData(selection: RegionSelection, cellSize: 
         warn('NO_COMMUNITIES', 'No census areas intersect the processing grid. Population exposure is unknown.');
     if (terrainResult.diagnostics.missingCells)
         warn('MISSING_ELEVATION', `${terrainResult.diagnostics.missingCells} processing cells have unknown elevation.`);
+    warn('ROAD_TAG_ASSUMPTION', 'Roads without bridge or tunnel tags are treated as ordinary roads. Mapping completeness is not guaranteed.');
     warn('APPROXIMATE_ACCESS', 'Road access nodes are proximity-based candidates, not verified entrances. Road restrictions, turn restrictions and actual road capacity are incomplete.');
     warn('POPULATION_ASSUMPTION', 'Census areas are not necessarily neighbourhoods; population exposure assumes uniform distribution within each full census polygon.');
     warn('FACILITY_UNCERTAINTY', 'Facility operational status, bridge deck elevations and most capacities are unknown. Candidate shelters and stores are not confirmed emergency facilities.');
